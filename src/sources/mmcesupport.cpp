@@ -1351,7 +1351,7 @@ void MmceSource::launch(item_list_t *itemList, int id, config_set_t *configSet)
     if (!coreLoader)
         sbSettleNetPad(configSet, &settings->common, 1);
 #endif
-    if ((result = sbLoadCheats(slot->prefix, game->startup, configSet)) < 0) {
+    if ((result = sbLoadCheats(slot->prefix, game->startup, game->name, configSet)) < 0) {
         if (!sbCheatsMissingContinue(&settings->common, result)) {
             if (vmc_fds[0] >= 0)
                 fileXioClose(vmc_fds[0]);

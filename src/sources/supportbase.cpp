@@ -2043,10 +2043,10 @@ static void sbCheatsSelect(int cheatMode, config_set_t *configSet)
         host::ui().manageCheats(configSet);
 }
 
-int sbLoadCheats(const char *path, const char *file, config_set_t *configSet)
+int sbLoadCheats(const char *path, const char *startup, const char *gameName, config_set_t *configSet)
 {
     // 256, not 64: the path prefix here is a full device root (e.g. "mass0:/" plus an OPL data
-    // folder), and a 64-byte buffer silently TRUNCATED the "<path>CHT/<file>.cht" it builds -- so
+    // folder), and a 64-byte buffer silently TRUNCATED the "<path>CHT/<game name>.cht" it builds -- so
     // cheats simply never loaded on longer BDM paths, with no diagnostic. Matches the fork.
     char cheatfile[256];
     int cheatMode = 0;
@@ -2059,7 +2059,7 @@ int sbLoadCheats(const char *path, const char *file, config_set_t *configSet)
     if (GetCheatsEnabled()) {
         /*
           Try lowercase then UPPERCASE (#265). PFS (HDD) is case-sensitive and the BDM FAT drivers do
-          not fold case on lookup either, so a file saved as "<ID>.CHT" -- which is what several
+          not fold case on lookup either, so a file saved as "<game name>.CHT" -- which is what several
           published cheat packs ship -- was simply invisible. Both spellings go into the search log so
           the user is told exactly what was looked for.
         */
@@ -2069,7 +2069,7 @@ int sbLoadCheats(const char *path, const char *file, config_set_t *configSet)
         cheatMode = -1;
 
         for (ext = 0; ext < sizeof(chtExt) / sizeof(chtExt[0]); ext++) {
-            snprintf(cheatfile, sizeof(cheatfile), "%sCHT/%s.%s", path, file, chtExt[ext]);
+            snprintf(cheatfile, sizeof(cheatfile), "%sCHT/%s.%s", path, gameName, chtExt[ext]);
             LOG("Loading Cheat File %s\n", cheatfile);
             sbCheatLogAppend(cheatfile);
 
@@ -2080,7 +2080,7 @@ int sbLoadCheats(const char *path, const char *file, config_set_t *configSet)
             }
 
             // Distinguish absent from unreadable PER CANDIDATE. Probing only the last spelling tried
-            // called an existing-but-broken "<ID>.cht" absent whenever "<ID>.CHT" was missing.
+            // called an existing-but-broken "<game name>.cht" absent whenever "<game name>.CHT" was missing.
             errno = 0;
             int probe = open(cheatfile, O_RDONLY);
             if (probe >= 0) {
@@ -2095,20 +2095,27 @@ int sbLoadCheats(const char *path, const char *file, config_set_t *configSet)
             }
         }
 
-        // CHT/cht.tar -- a flat ustar of <startup>.cht members at a device root -- comes AFTER the
-        // game's own loose CHT/<startup>.cht, cross-device (the tar engine's own device order). The
+        // CHT/cht.tar -- a flat ustar of <game name>.cht members at a device root -- comes AFTER the
+        // game's own loose CHT/<game name>.cht, cross-device (the tar engine's own device order). The
         // kits ship a cht.tar, so a user's own .cht must win over the shipped pack, never be shadowed.
-        char member[64];
-        if (snprintf(member, sizeof(member), "%s.cht", file) < (int)sizeof(member)) {
-            tarClose(TAR_KIND_CHT); // look again at every start: a drive or share may have come since
+        tarClose(TAR_KIND_CHT); // look again at every start: a drive or share may have come since
+        sbCheatLogAppend("CHT/cht.tar");
+        const char *memberNames[] = {gameName, startup};
+        for (unsigned int nameIndex = 0; nameIndex < sizeof(memberNames) / sizeof(memberNames[0]); nameIndex++) {
+            const char *memberName = memberNames[nameIndex];
+            if (memberName == NULL || (nameIndex == 1 && !strcmp(memberName, gameName)))
+                continue; // no duplicate lookup when startup and display name happen to match
+
+            char member[TAR_CHT_NAME_MAX];
+            if (snprintf(member, sizeof(member), "%s.cht", memberName) >= (int)sizeof(member))
+                continue;
             const TarEntryBase *entry = tarFind(TAR_KIND_CHT, member);
-            sbCheatLogAppend("CHT/cht.tar");
             /*
-              Retry the member in UPPERCASE (#265). tarFind matches the archived name byte-for-byte,
-              so a pack built with "<ID>.CHT" members missed entirely. Only the EXTENSION is
-              re-cased -- the startup id is already canonical uppercase (SLUS_123.45).
+              Retry the member in UPPERCASE (#265). tarFind matches the archived name byte-for-byte.
+              Only the EXTENSION is re-cased; the game name itself keeps its original spelling.
+              The second nameIndex keeps existing ID-keyed cheat packs working; loose files are name-only.
             */
-            if (entry == NULL && snprintf(member, sizeof(member), "%s.CHT", file) < (int)sizeof(member))
+            if (entry == NULL && snprintf(member, sizeof(member), "%s.CHT", memberName) < (int)sizeof(member))
                 entry = tarFind(TAR_KIND_CHT, member);
             // A member that is there but empty or over the cap is a source that will not load, not "no
             // cheats".
@@ -2163,7 +2170,7 @@ int sbNeutrinoHandCheats(const char *startup, const char *neutrinoPath, const ch
     return sysNeutrinoHandCheats(startup, neutrinoPath, extraArgs, list, pairs);
 }
 
-int sbNeutrinoLoadCheats(const char *prefix, const char *startup, config_set_t *configSet, const char *neutrinoPath, const char *extraArgs)
+int sbNeutrinoLoadCheats(const char *prefix, const char *startup, const char *gameName, config_set_t *configSet, const char *neutrinoPath, const char *extraArgs)
 {
     int result;
 
@@ -2173,7 +2180,7 @@ int sbNeutrinoLoadCheats(const char *prefix, const char *startup, config_set_t *
     // launch's hand-over, so its file cannot ride along on this one.
     if (prefix == NULL)
         return sbNeutrinoHandCheats(NULL, neutrinoPath, extraArgs);
-    if (GetCheatsEnabled() && (result = sbLoadCheats(prefix, startup, configSet)) < 0 && !sbCheatsMissingContinue(NULL, result))
+    if (GetCheatsEnabled() && (result = sbLoadCheats(prefix, startup, gameName, configSet)) < 0 && !sbCheatsMissingContinue(NULL, result))
         return -1;
     return sbNeutrinoHandCheats(startup, neutrinoPath, extraArgs);
 }

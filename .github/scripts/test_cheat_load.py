@@ -1,15 +1,15 @@
 """A cheat file that exists but will not load must never be reported as "no cheats found".
 
-sbLoadCheats (src/sources/supportbase.c) tries CHT/<ID>.cht, then CHT/<ID>.CHT, then CHT/cht.tar, and returns
+sbLoadCheats (src/sources/supportbase.c) tries CHT/<game name>.cht, then CHT/<game name>.CHT, then CHT/cht.tar, and returns
 -ENOENT only when there is no cheat source at all -- the launch legs show "No cheats found" for that,
 and with cheats switched on for ALL games the launch now continues with no prompt. Anything that
 exists and fails to load must come back as a load failure, which always prompts.
 
-The loose files come first because the kits ship a cht.tar: a user's own CHT/<ID>.cht must win over the
+The loose files come first because the kits ship a cht.tar: a user's own CHT/<game name>.cht must win over the
 shipped pack, never be shadowed by it.
 
-It used to probe only the LAST spelling tried, so an existing-but-broken "<ID>.cht" read as absent
-whenever "<ID>.CHT" was missing, and a cht.tar member that failed to parse read as absent whenever
+It used to probe only the LAST spelling tried, so an existing-but-broken "<game name>.cht" read as absent
+whenever "<game name>.CHT" was missing, and a cht.tar member that failed to parse read as absent whenever
 the loose files were missing (CodeRabbit on PR #756).
 
 Two more "exists but reads as absent" cases (CodeRabbit's final #756 review): a cht.tar member that is
@@ -63,6 +63,7 @@ typedef struct { int unused; } config_set_t;
 #define LOG(...) ((void)0)
 #define O_RDONLY 0
 #define CHT_TAR_MEMBER_MAX @MEMBER_MAX@
+#define TAR_CHT_NAME_MAX 165
 typedef enum { TAR_KIND_CHT = 2 } TarKind;
 typedef struct { u32 rawSize; } TarEntryBase;
 static void *gAutoLaunchGame, *gAutoLaunchBDMGame;
@@ -71,7 +72,7 @@ static char cheatSearchLog[512];
 /* Scripted device. Loose files: exists? and what load_cheats returns for each spelling. */
 static int lowerExists, lowerLoad, upperExists, upperLoad;
 /* cht.tar: a member present (with this size) and what its parse returns. */
-static int tarPresent, tarParse;
+static int tarPresent, tarLegacyOnly, tarParse;
 static TarEntryBase tarEntry;
 
 static int GetCheatsEnabled(void) { return 1; }
@@ -84,16 +85,18 @@ static TarEntryBase *tarFind(TarKind k, const char *name)
 {
     (void)k;
     tarStopped |= !tarPresent;
-    return (!tarStopped && strstr(name, ".cht")) ? &tarEntry : NULL;
+    return (!tarStopped && (!tarLegacyOnly || strstr(name, "SLUS_203.70.")) && strstr(name, ".cht")) ? &tarEntry : NULL;
 }
 static u32 tarRead(TarKind k, const TarEntryBase *e, void *dst, u32 n) { (void)k; (void)e; memset(dst, 'x', n); return n; }
 static int load_cheats_buf(const char *buf) { (void)buf; return tarParse; }
 static int isUpper(const char *p) { size_t n = strlen(p); return n >= 3 && !strcmp(p + n - 3, "CHT"); }
-static int load_cheats(const char *p) { return isUpper(p) ? upperLoad : lowerLoad; }
+static int wrongLooseName;
+static int load_cheats(const char *p) { wrongLooseName |= strstr(p, "CHT/God Hand.") == NULL; return isUpper(p) ? upperLoad : lowerLoad; }
 /* exists: 1 = opens, 0 = absent (ENOENT), negative = open fails with that errno (-EACCES, -EIO...) */
 static int open(const char *p, int f)
 {
     (void)f;
+    wrongLooseName |= strstr(p, "CHT/God Hand.") == NULL;
     int e = isUpper(p) ? upperExists : lowerExists;
     if (e > 0)
         return 7;
@@ -109,9 +112,10 @@ static void scenario(const char *name, int le, int ll, int ue, int ul, int tp, u
 {
     int got;
     lowerExists = le; lowerLoad = ll; upperExists = ue; upperLoad = ul;
-    tarPresent = tp; tarEntry.rawSize = tsize; tarParse = tparse;
-    got = sbLoadCheats("mass0:/", "SLUS_203.70", NULL);
+    tarPresent = tp; tarLegacyOnly = 0; wrongLooseName = 0; tarEntry.rawSize = tsize; tarParse = tparse;
+    got = sbLoadCheats("mass0:/", "SLUS_203.70", "God Hand", NULL);
     /* want: -ENOENT exactly, a load FAILURE (any negative but -ENOENT), or a mode >= 0 */
+    if (wrongLooseName) { printf("FAIL %s: loose lookup did not use the game name\n", name); fails++; }
     if ((want == -ENOENT && got != -ENOENT) || (want == -1 && (got >= 0 || got == -ENOENT)) || (want >= 0 && got != want)) {
         printf("FAIL %s: sbLoadCheats returned %d (want %s)\n", name, got,
                want == -ENOENT ? "-ENOENT" : want == -1 ? "a load failure (not -ENOENT)" : "the cheat mode");
@@ -123,12 +127,13 @@ int main(void)
 {
     /*        name                                   lowE lowLd upE upLd tar size tarParse  want */
     scenario("nothing anywhere",                       0, -1,   0, -1,  0,  0,  0,      -ENOENT);
-    scenario("broken <ID>.cht, no <ID>.CHT",           1, -1,   0, -1,  0,  0,  0,      -1);
-    scenario("no <ID>.cht, broken <ID>.CHT",           0, -1,   1, -1,  0,  0,  0,      -1);
+    scenario("broken <name>.cht, no <name>.CHT",           1, -1,   0, -1,  0,  0,  0,      -1);
+    scenario("no <name>.cht, broken <name>.CHT",           0, -1,   1, -1,  0,  0,  0,      -1);
     scenario("broken .cht whose load says -ENOENT",    1, -ENOENT, 0, -1, 0, 0,  0,      -1);
-    scenario("good <ID>.cht",                          1,  0,   0, -1,  0,  0,  0,      0);
-    scenario("good <ID>.CHT (select mode)",            0, -1,   1,  1,  0,  0,  0,      1);
+    scenario("good <name>.cht",                          1,  0,   0, -1,  0,  0,  0,      0);
+    scenario("good <name>.CHT (select mode)",            0, -1,   1,  1,  0,  0,  0,      1);
     scenario("broken tar member, no loose file",       0, -1,   0, -1,  1, 64, -1,      -1);
+    tarLegacyOnly = 0;
     scenario("good tar member",                        0, -1,   0, -1,  1, 64,  0,      0);
     scenario("empty tar member, no loose file",        0, -1,   0, -1,  1,  0,  0,      -1);
     scenario("oversized tar member, no loose file",    0, -1,   0, -1,  1, 2000000, 0,  -1);
@@ -138,6 +143,12 @@ int main(void)
     scenario("SMB not-found is EIO: still absent",     -EIO, -1, -EIO, -1, 0, 0, 0,     -ENOENT);
     scenario("broken tar member, good loose file",     1,  0,   0, -1,  1, 64, -1,      0);
     scenario("good loose file wins over a good tar",   1,  1,   0, -1,  1, 64,  0,      1);
+    /* Direct setup for the old ID-keyed pack: scenario() resets the flag before each general case. */
+    lowerExists = upperExists = 0; lowerLoad = upperLoad = -1; wrongLooseName = 0;
+    tarPresent = tarLegacyOnly = 1; tarEntry.rawSize = 64; tarParse = 0;
+    if (sbLoadCheats("mass0:/", "SLUS_203.70", "God Hand", NULL) != 0 || wrongLooseName) {
+        printf("FAIL legacy ID tar member was not retained\n"); fails++;
+    }
     return fails ? 1 : 0;
 }
 '''
@@ -170,4 +181,4 @@ if failures:
     for failure in failures:
         print(' - ' + failure)
     sys.exit(1)
-print('cheat load: 16 device/tar scenarios OK (absent -> -ENOENT, broken -> load failure)')
+print('cheat load: 17 device/tar scenarios OK (absent -> -ENOENT, broken -> load failure)')

@@ -541,7 +541,7 @@ int NeutrinoLauncher::tryLaunch(item_list_t *itemList, base_game_info_t *game, b
     // Cheats: the same per-game settings, .cht and Select-mode picker as the native leg, handed to
     // Neutrino as a config file. After the preflight, so a launch that falls back to the native
     // core asks nothing twice; backing out returns to the menu, never to the other core.
-    if (sbNeutrinoLoadCheats(pDeviceData->bdmPrefix, game->startup, configSet, neutrinoPath, neutrinoExtraArgs) < 0)
+    if (sbNeutrinoLoadCheats(pDeviceData->bdmPrefix, game->startup, game->name, configSet, neutrinoPath, neutrinoExtraArgs) < 0)
         return abortLaunch(1, configSet);
 #ifdef RETROACHIEVEMENTS
     if (!sbGameRAOff(configSet))
@@ -1031,7 +1031,7 @@ void BdmLauncher::launch(item_list_t *itemList, int id, config_set_t *configSet,
         sbLoadWatchList(pDeviceData->bdmPrefix, game->startup);
     sbSettleNetPad(configSet, &settings->common, modeSupportsRa);
 #endif
-    if ((result = sbLoadCheats(pDeviceData->bdmPrefix, game->startup, configSet)) < 0) {
+    if ((result = sbLoadCheats(pDeviceData->bdmPrefix, game->startup, game->name, configSet)) < 0) {
         // #265: let the user back out instead of sitting through the whole load. The helper does
         // the sbUnprepare itself -- see include/supportbase.h; skipping it breaks the NEXT launch.
         if (!sbCheatsMissingContinue(&settings->common, result))

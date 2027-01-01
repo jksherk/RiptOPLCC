@@ -1118,7 +1118,7 @@ static void udpfsLaunchOplCore(item_list_t *itemList, base_game_info_t *game, co
         sbLoadWatchList(udpfsPrefix, game->startup);
     sbSettleNetPad(configSet, &settings->common, 1);
 #endif
-    if ((result = sbLoadCheats(udpfsPrefix, game->startup, configSet)) < 0) {
+    if ((result = sbLoadCheats(udpfsPrefix, game->startup, game->name, configSet)) < 0) {
         // The helper does the sbUnprepare itself (include/supportbase.h).
         if (!sbCheatsMissingContinue(&settings->common, result))
             return;
@@ -1296,7 +1296,7 @@ void UdpfsSource::launch(item_list_t *itemList, int id, config_set_t *configSet)
         return;
     compatmask = sbGetCompatModes(configSet, 1); // this leg launches Neutrino, and a title default can differ per core
 
-    if ((result = sbLoadCheats(udpfsPrefix, game->startup, configSet)) < 0) {
+    if ((result = sbLoadCheats(udpfsPrefix, game->startup, game->name, configSet)) < 0) {
         // #265: let the user back out instead of sitting through the whole load. The helper does
         // the sbUnprepare itself -- see include/supportbase.h; skipping it breaks the NEXT launch.
         // udpfs never assigns `settings` (Neutrino reads the game, not an OPL cdvdman), but
