@@ -40,6 +40,7 @@ string_array_name: internalEnglish
 string_count_label: LANG_STR_COUNT
 string_array_specifiers: ''
 gui_strings:
+
 - comment: Localized language name
   label: LOCALE
   string: 中文 (内置)
@@ -105,9 +106,9 @@ gui_strings:
 - label: NETWORK_ERROR_LINK_FAIL
   string: '%d：无网络连接'
 - label: 'ON'
-  string: '开启'
+  string: 开启
 - label: 'OFF'
-  string: '关闭'
+  string: 关闭
 - label: OK
   string: 确定
 - label: SELECT
@@ -305,7 +306,7 @@ gui_strings:
 - label: BDM_PREFIX
   string: BDM前缀路径
 - label: HINT_EXITPATH
-  string: IGR 后启动自定义 ELF。支持记忆卡（mc0:/mc1:）、FAT32 USB（mass:/）、内置 APA 
+  string: IGR 后启动自定义 ELF。支持记忆卡（mc0:/mc1:）、FAT32 USB（mass:/）、内置 APA 硬盘（hdd0:<分区>:pfs:/...）以及内置 exFAT 硬盘（ata0:/）。使用 USB 时，RiptOPL 会提示将驱动添加到 SYS-CONF。重置后无法访问 MMCE，需通过 PS2BBL 等记忆卡加载器进行链式启动。
 - label: HINT_SPINDOWN
   string: 数值以分钟计，设为0则禁用降速
 - label: HDD_SPINDOWN
@@ -414,9 +415,6 @@ gui_strings:
   string: 错误：读取金手指文件出错
 - label: NO_CHEATS_FOUND
   string: 未发现金手指文件
-# Legacy updater strings are intentionally retained in-place even though the UI/backend is gone.
-# External lang_*.lng files are positional, so removing/reordering these entries would shift every
-# later string ID for users with an older language pack. NET_UPDATE also remains the About-credit heading.
 - label: DL_DEFAULTS
   string: 下载默认值
 - label: NET_UPDATE
@@ -476,9 +474,9 @@ gui_strings:
 - label: HINT_PADEMU_VIB
   string: 打开/关闭选定端口的振动。
 - label: USBDG_MAC
-  string: USB蓝牙适配器MAC地址:
+  string: 'USB蓝牙适配器MAC地址:'
 - label: PAD_MAC
-  string: D  S 手 柄   MAC地址:
+  string: 'D  S 手 柄   MAC地址:'
 - label: PAIR
   string: 配对
 - label: PAIR_PAD
@@ -492,9 +490,9 @@ gui_strings:
 - label: HINT_BTINFO
   string: 显示更多的信息和支持的特性
 - label: HCIVER
-  string: HCI版本:
+  string: 'HCI版本:'
 - label: LMPVER
-  string: LMP版本:
+  string: 'LMP版本:'
 - label: MANUFACTURER
   string: 制造商ID：
 - label: SUPFEATURES
@@ -570,7 +568,7 @@ gui_strings:
 - label: GAME_SETTINGS_SAVED
   string: 已保存游戏设置。
 - label: GAME_SETTINGS_REMOVED
-  string: %s设置已删除。
+  string: '%s设置已删除。'
 - label: NET_UPDATE_HINT
   string: 启用时覆盖现有的游戏兼容性设置。
 - label: SETTINGS_SOURCE
@@ -718,9 +716,9 @@ gui_strings:
 - label: FAV_HINT
   string: 收藏
 - label: FAV_MSG
-  string: "%s 不允许通过收藏夹菜单访问。"
+  string: '%s 不允许通过收藏夹菜单访问。'
 - label: FAV_PERSISTENCE_MSG
-  string: "%s 在该项目被标记为收藏时不可用。"
+  string: '%s 在该项目被标记为收藏时不可用。'
 - label: ADVANCED_ARGUMENTS
   string: 高级参数
 - label: ADVANCED_SETTINGS
@@ -772,15 +770,13 @@ gui_strings:
 - label: GAME_SOURCES
   string: 游戏来源
 - label: HINT_BDMA_APPLY
-  string: 开启：启动前自动将所启动 VCD 对应的 exFAT 驱动装载到记忆卡（推荐）。关闭：使用下方的 BDMA 
-源/模式选择器自行管理。
+  string: 开启：启动前自动将所启动 VCD 对应的 exFAT 驱动装载到记忆卡（推荐）。关闭：使用下方的 BDMA 源/模式选择器自行管理。
 - label: HINT_BDMA_MODE
   string: POPSTARTER 加载的 exFAT 块设备驱动。更改后会将模块复制到存储卡；FAT32 = 无（使用内置驱动）。
 - label: HINT_BDMA_SOURCE
   string: 存放 BDMAssault 驱动文件（usbd.irx.* / usbhdfsd.irx.*）的 POPS 文件夹所在设备。
 - label: HINT_DEFAULT_CORE
-  string: 针对将每个游戏的 Loader Core 设为 Default 的游戏所用的全局默认核心。<OPL> 为原生核心；Neutrino 会链式调用外部的 
-neutrino.elf。单个游戏的选择始终会覆盖此设置。
+  string: 针对将每个游戏的 Loader Core 设为 Default 的游戏所用的全局默认核心。<OPL> 为原生核心；Neutrino 会链式调用外部的 neutrino.elf。单个游戏的选择始终会覆盖此设置。
 - label: HINT_ENABLEIMAGE
   string: 为游戏应用预构建的 PS2RD .img 补丁。
 - label: HINT_FOLDER_NAV
@@ -794,13 +790,11 @@ neutrino.elf。单个游戏的选择始终会覆盖此设置。
 - label: HINT_MODE7
   string: 仅限 Neutrino —— 修复溢出 IOP 缓冲区的游戏 (-gc=7)
 - label: HINT_NEUTRINO_ARGS
-  string: Neutrino 高级选项。全局选项适用于所有游戏；单个游戏的选项会附加在后。Extra 可填写其他受支持的选项。在选项前加 $ 
-可将其关闭而不删除。
+  string: Neutrino 高级选项。全局选项适用于所有游戏；单个游戏的选项会附加在后。Extra 可填写其他受支持的选项。在选项前加 $ 可将其关闭而不删除。
 - label: HINT_NEUTRINO_AUTO_ELF
   string: 把游戏的启动 ELF 传给 Neutrino，用于查找该游戏的配置。默认开启；手动设置的 Boot ELF 选项优先。
 - label: HINT_NEUTRINO_BSDFS
-  string: 强制 Neutrino 的块设备文件系统 (-bsdfs)。Auto = 按设备默认值。hdl/bd 
-为专家选项；如果自动路径形态不合适，请在启动参数中搭配相应的 -dvd=。
+  string: 强制 Neutrino 的块设备文件系统 (-bsdfs)。Auto = 按设备默认值。hdl/bd 为专家选项；如果自动路径形态不合适，请在启动参数中搭配相应的 -dvd=。
 - label: HINT_NEUTRINO_DEVICE
   string: 存放 neutrino.elf 的设备（位于 NEUTRINO/ 或 neutrino/ 文件夹）。自动依次扫描 mc0 和 mc1。
 - label: HINT_NEUTRINO_GSM_COMP
@@ -808,29 +802,23 @@ neutrino.elf。单个游戏的选择始终会覆盖此设置。
 - label: HINT_NEUTRINO_VIDEO
   string: 强制设置 Neutrino 的 GS 输出视频模式 (-gsm)。关闭则保留游戏默认值。
 - label: HINT_POPSTARTER_DEVICE
-  string: 用于 PS1 VCD 启动、存放 POPS/POPSTARTER.ELF 的设备。默认 = 启动设备（cwd），其次为 VCD 
-自身设备。自定义会显示自由输入路径。
+  string: 用于 PS1 VCD 启动、存放 POPS/POPSTARTER.ELF 的设备。默认 = 启动设备（cwd），其次为 VCD 自身设备。自定义会显示自由输入路径。
 - label: HINT_POPSTARTER_PATH
-  string: "POPSTARTER.ELF 的位置。留空时，RiptOPL 会填入在驱动器上找到的那个；改写可使用别的，例如 
-usb:/POPS/POPSTARTER.ELF"
+  string: POPSTARTER.ELF 的位置。留空时，RiptOPL 会填入在驱动器上找到的那个；改写可使用别的，例如 usb:/POPS/POPSTARTER.ELF
 - label: HINT_POPSTARTER_RETROGEM_GAMEID
   string: 启动 PS1 VCD 时显示用于 Pixel FX / RetroGEM / PS2Digital 的光学条码
 - label: HINT_POPS_IMPORT
-  string: 从已连接 SMB 共享的 POPS 目录读取 POPSTARTER 的 IPCONFIG.DAT 和 
-SMBCONFIG.DAT。在你按下确定之前不会写入任何内容。
+  string: 从已连接 SMB 共享的 POPS 目录读取 POPSTARTER 的 IPCONFIG.DAT 和 SMBCONFIG.DAT。在你按下确定之前不会写入任何内容。
 - label: HINT_POPS_PORT
   string: 服务器上的 SMB 端口 -- 默认是 445。普通共享保持 0 (或 445) 即可；较旧的 SMB1 服务器请使用 139。
 - label: HINT_RUMBLE
   string: 移动光标、确认或返回时短暂振动 —— 需要 DualShock 处于模拟模式
 - label: HINT_VCD_FIRST_DISC
-  string: 在设备列表中仅显示多碟 PS1 游戏的第 1 碟（POPSLoader 风格）。隐藏名为 (Disc 2)、(CD 2) 
-等的文件。所有碟片仍保留在卡上以供游戏内换碟；收藏夹不会被过滤。
+  string: 在设备列表中仅显示多碟 PS1 游戏的第 1 碟（POPSLoader 风格）。隐藏名为 (Disc 2)、(CD 2) 等的文件。所有碟片仍保留在卡上以供游戏内换碟；收藏夹不会被过滤。
 - label: HINT_VCD_HIDE_GAMEID
-  string: 仅为外观 —— 从 PS1/VCD 列表名称中隐藏开头的游戏 ID 前缀（例如 SLUS_005.51.）。没有 ID 
-的名称按原样显示。不会更改启动、封面图或收藏夹。
+  string: 仅为外观 —— 从 PS1/VCD 列表名称中隐藏开头的游戏 ID 前缀（例如 SLUS_005.51.）。没有 ID 的名称按原样显示。不会更改启动、封面图或收藏夹。
 - label: HINT_VCD_SHOW_PP_POPS
-  string: 仅限 HDD -- 把名为 PP.<ID>.POPS.<name> (例如 PP.SCES-01492.POPS.MEDIEVIL) 的单游戏分区列为 PS1 
-游戏。仅影响列表，启动方式不变。其他 PP.* 分区 (应用、PS2 游戏) 仍然隐藏。
+  string: 仅限 HDD -- 把名为 PP.<ID>.POPS.<name> (例如 PP.SCES-01492.POPS.MEDIEVIL) 的单游戏分区列为 PS1 游戏。仅影响列表，启动方式不变。其他 PP.* 分区 (应用、PS2 游戏) 仍然隐藏。
 - label: HINT_VMC_SLOT_DISABLE
   string: 在保留该插槽卡配置的同时，不使用此插槽的 VMC 启动。仅限 Neutrino 启动；游戏随后会使用该插槽中的真实卡。
 - label: INTERFACE_SETTINGS
@@ -860,7 +848,7 @@ SMBCONFIG.DAT。在你按下确定之前不会写入任何内容。
 - label: NARGS_ATA1
   string: 虚拟硬盘 2 镜像 (-ata1)
 - label: NARGS_AUTO_NOTE
-  string: 'Auto：游戏的设备和 ISO、游戏的兼容性和 VMC、所选的视频模式'
+  string: Auto：游戏的设备和 ISO、游戏的兼容性和 VMC、所选的视频模式
 - label: NARGS_CFG
   string: 配置文件 (-cfg)
 - label: NARGS_CWD
@@ -956,7 +944,7 @@ SMBCONFIG.DAT。在你按下确定之前不会写入任何内容。
 - label: VMC_SLOT2_DISABLE
   string: 禁用 VMC 2（保留卡）
 - label: NONE
-  string: "无"
+  string: 无
 - label: SMALL
   string: 小
 - label: LARGE
@@ -994,8 +982,7 @@ SMBCONFIG.DAT。在你按下确定之前不会写入任何内容。
 - label: NET_UDPFS_TAB_HINT
   string: UDPFS 已开启 —— 打开新的 UDPFS 选项卡并按确认以连接。PC 端运行 udpfsd -fsroot <games folder>。
 - label: NET_UDPBD_TAB_HINT
-  string: 网络块设备已开启 —— 一旦 PC 服务器响应，其选项卡即会出现（UDPFS 映像用 udpfsd -bdpath，UDPBD 用 
-udpbd-server）。
+  string: 网络块设备已开启 —— 一旦 PC 服务器响应，其选项卡即会出现（UDPFS 映像用 udpfsd -bdpath，UDPBD 用 udpbd-server）。
 - label: NEUTRINO_TOO_FRAGMENTED_NET
   string: 对 Neutrino 而言碎片过多（%d 个碎片，上限 %d，含 VMC）—— 请在 PC 上进行碎片整理；启动已中止。
 - label: UDPFS_GAMES
@@ -1003,7 +990,7 @@ udpbd-server）。
 - label: NET_NEEDS_NEUTRINO
   string: 网络（UDP）游戏只能通过 Neutrino 核心启动。请检查 neutrino.elf 是否存在且格式受支持。
 - label: VCD_NOT_ON_NET
-  string: 'PS1（.VCD）游戏无法通过网络设备启动。'
+  string: PS1（.VCD）游戏无法通过网络设备启动。
 - label: MX4SIO_PADEMU_WARN
   string: MX4SIO 与手柄模拟共用 SIO2 总线，游戏可能无法启动。
 - label: MMCE_GAMEID_UNSETTLED
@@ -1087,8 +1074,7 @@ udpbd-server）。
 - label: CUSTOM_SETTINGS_PATH
   string: 自定义设置路径
 - label: HINT_CUSTOM_SETTINGS_PATH
-  string: 把设置保存到你指定的目录，例如 mass0:/OPL。留空则使用 OPL 
-启动所在的目录。设备会按需加载，因此输入时不必已经挂载。
+  string: 把设置保存到你指定的目录，例如 mass0:/OPL。留空则使用 OPL 启动所在的目录。设备会按需加载，因此输入时不必已经挂载。
 - label: PERGAME_MIXED_SETTINGS
   string: 单个游戏 + 全局
 - label: GSM_DEFAULTS
@@ -1102,8 +1088,7 @@ udpbd-server）。
 - label: VCD_USB_BDMA
   string: USB BDMA 驱动
 - label: HINT_VCD_USB_BDMA
-  string: 仅影响从 U 盘启动 PS1 (VCD)。PS2 无法检测 U 盘是 fat32 还是 exFAT，因此必须指定 POPSTARTER 的驱动。选择 询问 
-时每次启动都会提问；选择 exFAT 或 fat32 则固定答案并跳过提问。
+  string: 仅影响从 U 盘启动 PS1 (VCD)。PS2 无法检测 U 盘是 fat32 还是 exFAT，因此必须指定 POPSTARTER 的驱动。选择 询问 时每次启动都会提问；选择 exFAT 或 fat32 则固定答案并跳过提问。
 - label: VCD_USB_BDMA_ASK
   string: 询问
 - label: SETTINGS_HDD_FALLBACK
@@ -1129,9 +1114,7 @@ udpbd-server）。
 - label: NEUTRINO_PATH
   string: Neutrino ELF 路径
 - label: HINT_NEUTRINO_PATH
-  string: neutrino.elf 在哪里？<未设置> = 游戏所在设备 -> 
-mc0/mc1。会优先尝试自定义完整路径。示例：mass0:/neutrino/neutrino.elf | ata:/neutrino/neutrino.elf | 
-mmce0:/neutrino/neutrino.elf | mc0:/neutrino/neutrino.elf | pfs0:/neutrino/neutrino.elf
+  string: neutrino.elf 在哪里？<未设置> = 游戏所在设备 -> mc0/mc1。会优先尝试自定义完整路径。示例：mass0:/neutrino/neutrino.elf | ata:/neutrino/neutrino.elf | mmce0:/neutrino/neutrino.elf | mc0:/neutrino/neutrino.elf | pfs0:/neutrino/neutrino.elf
 - label: BOOT_SCANNING_MC
   string: 正在扫描记忆卡……
 - label: BOOT_ARMING_MMCE
@@ -1140,9 +1123,6 @@ mmce0:/neutrino/neutrino.elf | mc0:/neutrino/neutrino.elf | pfs0:/neutrino/neutr
   string: UDPFS 访问
 - label: MMCE_GAMEID_NEUTRINO_SKIP
   string: 未应用 MMCE GameID -- 此卡上存在 neutrino.elf（切换会卸载 Neutrino）。
-# UNUSED / RESERVED: no source call site -- it survives only in the generated lang_autogen.h.
-# It CANNOT be deleted: .lng files are consumed by LINE POSITION, so removing a label shifts
-# every later index and silently corrupts all 31 translations. Wire it up or leave it be.
 - label: HDD_BACKEND_RECONCILED
   string: 内置硬盘的 APA 与 exFAT 同时启用 -- 已自动关闭其中之一 (请查看设备设置)。
 - label: VCD_SETTINGS
@@ -1196,8 +1176,7 @@ mmce0:/neutrino/neutrino.elf | mc0:/neutrino/neutrino.elf | pfs0:/neutrino/neutr
 - label: EMBER_DISPLAY
   string: Ember 显示模式
 - label: HINT_EMBER_DISPLAY
-  string: Ember 用于 PS1 游戏的输出模式，写入游戏所在设备 EMBER 文件夹中的 settings.txt。480p 需要色差或 
-HDMI。默认不会改动手写的设置；更改后再选择默认会将其移除。
+  string: Ember 用于 PS1 游戏的输出模式，写入游戏所在设备 EMBER 文件夹中的 settings.txt。480p 需要色差或 HDMI。默认不会改动手写的设置；更改后再选择默认会将其移除。
 - label: BDMA_SRC_ILINK
   string: iLink
 - label: BDMA_MODE_ILINK
@@ -1205,8 +1184,7 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
 - label: GAME_VIEW_MODE
   string: PS2/PS1 游戏显示
 - label: HINT_GAME_VIEW_MODE
-  string: Both 为 PS2 和 PS1 使用单独的页面，用 L3 切换。Mixed 将它们合并，L3 在 Mixed、PS2、PS1 之间循环。PS2 或 PS1 
-会锁定筛选。如果主题有多个视图，长按 L3 仍可切换视图。应用程序和收藏有各自的筛选。
+  string: Both 为 PS2 和 PS1 使用单独的页面，用 L3 切换。Mixed 将它们合并，L3 在 Mixed、PS2、PS1 之间循环。PS2 或 PS1 会锁定筛选。如果主题有多个视图，长按 L3 仍可切换视图。应用程序和收藏有各自的筛选。
 - label: VIEW_MIXED
   string: 显示 PS2 + PS1 游戏
 - label: VIEW_PS1_ELF
@@ -1214,8 +1192,7 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
 - label: APPS_DISPLAY
   string: 应用程序显示
 - label: HINT_APPS_DISPLAY
-  string: “全部”把每个 ELF 放在同一个 APPS 列表中并禁用 L3。“应用 / PS1ELF”把带 [PS1] 的标题分到 L3 
-的第二页；启动方式不变。
+  string: “全部”把每个 ELF 放在同一个 APPS 列表中并禁用 L3。“应用 / PS1ELF”把带 [PS1] 的标题分到 L3 的第二页；启动方式不变。
 - label: VIEW
   string: 视图
 - label: VIEW_PS2
@@ -1227,14 +1204,11 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
 - label: VIEW_ALL
   string: 显示全部收藏游戏
 - label: VMC_FRAGMENTED_ON_CREATE
-  string: VMC 
-已创建，但设备将其存成的碎片数超过原生核心能映射的数量，因此启动时会跳过它并使用实体记忆卡。请腾出空间后重新创建，或从其他设备复制一个。
+  string: VMC 已创建，但设备将其存成的碎片数超过原生核心能映射的数量，因此启动时会跳过它并使用实体记忆卡。请腾出空间后重新创建，或从其他设备复制一个。
 - label: KEYB_MOVE_CURSOR
   string: 移动光标
 - label: TITLECOLOR
   string: 游戏标题颜色
-# RetroAchievements (RETROACHIEVEMENTS=1 build flavour) -- appended at the very end on
-# purpose: .lng is consumed by line position, so new labels may ONLY ever be added here.
 - label: RA_CHECK_GAME
   string: 检查 RetroAchievements 支持
 - label: RA_TEST_LINK
@@ -1270,9 +1244,9 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
 - label: RA_START_TO_TRACK
   string: 启动游戏以追踪成就
 - label: RA_ACHIEVEMENTS
-  string: "%d 个成就"
+  string: '%d 个成就'
 - label: RA_ACHIEVEMENTS_FULL
-  string: "%d 个成就 -- %d 个已解锁，%d 个不支持"
+  string: '%d 个成就 -- %d 个已解锁，%d 个不支持'
 - label: RA_HASH_FAILED
   string: 无法计算镜像的哈希
 - label: RA_HASH_FAILED2
@@ -1294,7 +1268,7 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
 - label: RA_TEST_FOUND
   string: 已找到电脑客户端%s%s %s
 - label: RA_TEST_FOUND2
-  string: %u 毫秒内应答，主机%s
+  string: '%u 毫秒内应答，主机%s'
 - label: RA_NA_NEUTRINO
   string: RA 追踪需要 <OPL> 核心 -- 通过 Neutrino 启动从不加载 ee_core
 - label: RA_NA_UDPFS
@@ -1339,7 +1313,6 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
   string: HTTP 下不支持虚拟记忆卡 -- 请使用实体记忆卡
 - label: HTTP_TAB_HINT
   string: HTTP 从你的服务器读取 games.csv。请在网络设置中设置地址、端口和基础路径，然后使用“测试”。
-
 - label: RA_DISC_CHECK
   string: RA：检查光盘支持
 - label: RA_DISC_LAUNCH
@@ -1367,9 +1340,7 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
 - label: RA_NO_LINK_UNTRACKED
   string: 网络不可用 -- 这次不带 RetroAchievements 启动。
 - label: IGR_USB_DRIVERS_PROMPT
-  string: IGR 路径在 USB 上，但 %s 中缺少 USBD.IRX 和 USBHDFSD.IRX，主机在游戏内重置后需要它们来访问 USB。没有它们，IGR 
-会回到 PS2 浏览器。现在复制 RiptOPL 的驱动过去吗？FMCB、OpenTuna 
-等漏洞程序也会加载这些文件，表现可能有所不同。已有文件不会被替换。仅限 FAT32 的 USB。
+  string: IGR 路径在 USB 上，但 %s 中缺少 USBD.IRX 和 USBHDFSD.IRX，主机在游戏内重置后需要它们来访问 USB。没有它们，IGR 会回到 PS2 浏览器。现在复制 RiptOPL 的驱动过去吗？FMCB、OpenTuna 等漏洞程序也会加载这些文件，表现可能有所不同。已有文件不会被替换。仅限 FAT32 的 USB。
 - label: IGR_USB_DRIVERS_FAILED
   string: 无法把 USB 驱动复制到 %s（记忆卡已满或不可写）。IGR 将回到 PS2 浏览器。
 - label: OFFICIAL_CFG_NOTIFICATION
@@ -1379,10 +1350,9 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
 - label: BDM_PS2_FOLDERS_UNREADABLE
   string: 无法打开 %s 中的 CD 或 DVD 文件夹（错误 %d），所以该设备不列出 PS2 游戏。在其页面按 SELECT 重试。
 - label: NEUTRINO_BD_NO_DEVICE_NUMBER
-  string: Neutrino 文件系统设为 bd，但这个驱动器从未报告设备编号，所以 Neutrino 无法指向它。请把此游戏的 Neutrino 
-文件系统设为 Auto 或 exfat。
+  string: Neutrino 文件系统设为 bd，但这个驱动器从未报告设备编号，所以 Neutrino 无法指向它。请把此游戏的 Neutrino 文件系统设为 Auto 或 exfat。
 - label: CFM_VMODE_REVERT_IN
-  string: %d 秒后恢复
+  string: '%d 秒后恢复'
 - label: EMBER_DITHER
   string: Ember 抖动
 - label: HINT_EMBER_DITHER
@@ -1402,30 +1372,21 @@ HDMI。默认不会改动手写的设置；更改后再选择默认会将其移�
 - label: EMBER_GAME_SETTINGS
   string: Ember 游戏设置
 - label: HINT_EMBER_GAME_SETTING
-  string: 仅此游戏。按 OK 在启动前写入 
-EMBER/games/<名称>/settings.txt。未改动的“默认”保留文件中已有的值；把某个值改回“默认”会移除其覆盖。
+  string: 仅此游戏。按 OK 在启动前写入 EMBER/games/<名称>/settings.txt。未改动的“默认”保留文件中已有的值；把某个值改回“默认”会移除其覆盖。
 - label: EMBER_TIMING
   string: Ember 时序
 - label: HINT_EMBER_TIMING
   string: Ember 的视频时序：自动跟随光盘区域，NTSC 强制 60 Hz，PAL 强制 50 Hz。写入启动设备上的 EMBER/settings.txt。
-
 - label: VMC_REPLACE_REQUIRES_DELETE
   string: 更改 VMC 大小会清除其中的存档。请先备份现有 VMC 并使用“删除”，再创建新大小。
-
 - label: VMC_CREATE_FAILED
   string: 无法创建 VMC。请检查设备、连接和写入权限。已有存档未被替换。
 - label: EMBER_GLOBAL_WARNING
-  string: 这些 Ember 设置对每个 PS1 游戏生效，有些游戏会因此崩溃。若只想改一个游戏，请在该游戏上使用 三角 > Ember 
-游戏设置。
+  string: 这些 Ember 设置对每个 PS1 游戏生效，有些游戏会因此崩溃。若只想改一个游戏，请在该游戏上使用 三角 > Ember 游戏设置。
 - label: PS1_SAVE_GUIDANCE
   string: PS1 存档取决于 Ember 或 POPSTARTER；PS2 的 VMC 设置不适用。
-
-# UDPFS IP conflict notice, appended to preserve existing positional language IDs.
 - label: UDPFS_IP_CONFLICT
-  string: 你网络中的另一台设备正在使用这台 PS2 的 IP 地址，所以 UDPFS 服务器的应答发给了它。请在网络设置中给 PS2 设置其他 
-IP。
-
-# Action feedback appended to preserve existing positional language IDs.
+  string: 你网络中的另一台设备正在使用这台 PS2 的 IP 地址，所以 UDPFS 服务器的应答发给了它。请在网络设置中给 PS2 设置其他 IP。
 - label: FAV_SAVING
   string: 正在保存到收藏游戏...
 - label: FAV_SAVED
@@ -1436,85 +1397,63 @@ IP。
   string: 已从收藏游戏中移除
 - label: FAV_REMOVE_FAILED
   string: 无法从收藏游戏中移除
-
 - label: POPS_UDPFS_SETTINGS
   string: POPS UDPFS 网络设置
-
 - label: POPS_UDPFS_DISCOVERY
   string: mc?:/SYS-CONF/ | 0.0.0.0 = 自动发现
-
 - label: POPS_UDPFS_NOT_READY
   string: 无法从记忆卡读取 POPS UDPFS 网络设置。
-
 - label: HINT_POPS_UDPFS_IP
   string: POPS 的 UDPFS 驱动在 IOP 重启后使用的 PS2 静态 IP。
-
 - label: POPS_UDPFS_INVALID_SUFFIX
-  string: " （无效）"
-
+  string: ' （无效）'
 - label: POPS_UDPFS_INCOMPLETE_SUFFIX
-  string: " （不完整）"
-
+  string: ' （不完整）'
 - comment: UDPFS Assault PATHMAP.INI option hints (POPS UDPFS page). Keep the file and key names.
   label: HINT_POPS_GAMEID_DIR
   string: 每个游戏的存档文件夹以光盘 ID 命名，例如 POPS/SLUS_123.45/。请先把该游戏的 SLOT0/SLOT1.VMC 复制进去。
 - label: HINT_POPS_DISCS_DIR
-  string: 按服务器上的 POPS/DISCS_DIR.TXT，一个游戏的所有光盘共用一个存档文件夹。请先把该游戏的 SLOT0/SLOT1.VMC 
-复制进去。
+  string: 按服务器上的 POPS/DISCS_DIR.TXT，一个游戏的所有光盘共用一个存档文件夹。请先把该游戏的 SLOT0/SLOT1.VMC 复制进去。
 - label: HINT_POPS_CHEATS_WS
   string: 游戏文件夹中有 CHEATS_WS.TXT 时，读取它而不是 CHEATS.TXT。
 - label: POPS_PATHMAP_ERR
   string: 无法写入 mc?:/POPSTARTER/PATHMAP.INI（需要 POPSTARTER 文件夹，最多 512 字节）。
-
 - label: POPS_UDPFS_DRIVER_NOT_READY
   string: POPS UDPFS 需要在记忆卡上安装 .udpfs 驱动组。请手动安装，或开启 BDMA“启动时应用”。
-
 - label: AUTO_CREATE_VMC
   string: 首次启动时创建 VMC
 - label: HINT_AUTO_CREATE_VMC
-  string: 插槽 1 未指定记忆卡时，在游戏所在设备上创建 8 MB 记忆卡并指定。已有记忆卡会保留。Neutrino 下的 HTTP 
-游戏和内置硬盘游戏不可用。
+  string: 插槽 1 未指定记忆卡时，在游戏所在设备上创建 8 MB 记忆卡并指定。已有记忆卡会保留。Neutrino 下的 HTTP 游戏和内置硬盘游戏不可用。
 - label: AUTO_VMC_CREATING
   string: 正在创建这个游戏的 VMC...
 - label: AUTO_VMC_FAILED
   string: 无法创建这个游戏的 VMC。游戏将在没有 VMC 的情况下启动。
 - label: AUTO_VMC_TIMEOUT
   string: VMC 创建未完成。已取消启动。
-
-# Appended: preserve every existing positional language ID.
 - label: CFG_TITLES
   string: 在游戏列表中显示 CFG 标题
 - label: HINT_CFG_TITLES
   string: 显示每个游戏 CFG 中的标题而不是文件名，并按它排序。刷新列表时会读取每个 CFG，所以列表加载更慢。仅影响显示。
-
-# Appended: preserve every existing positional language ID.
 - label: AUTO_VMC_INVALID
   string: 此加载器无法使用该游戏现有的 VMC。它已保留。请在游戏设置中选择一张记忆卡。
 - label: AUTO_VMC_STILL_RUNNING
   string: VMC 仍在创建中。请留在菜单中等待后再试。
-
-# Per-game logo artwork is independent of ICO disc artwork and boot logo.
 - label: LOGOART
   string: 游戏徽标
 - label: HINT_LOGOART
   string: 显示主题使用的游戏徽标 (<ID>_LGO)。关闭后也会隐藏默认图片，不影响封面、光盘图和背景。
-
 - label: PARENLOCK_GAME
   string: 家长锁
 - label: PARENLOCK_GAME_HINT
   string: 启动这个游戏时需要家长锁密码。
 - label: PARENLOCK_GAME_NO_PASSWORD
   string: 请设置家长锁密码，否则这个游戏不会被锁定。
-
 - label: GAME_TYPE_LABELS
   string: 显示 [PS1]/[PS2] 标签
-
 - label: NEUTRINO_DVR_QUICKBOOT
   string: 从 DVR 启动需要 PSX 模式重置。请移除已启用的 -qb 选项。
 - label: NEUTRINO_DVR_FILE_MISSING
   string: DVR 用 Neutrino 配套文件不完整。缺少必需文件或路径过长
-
-# Append only: native VMC mapping failures are not all fragmentation.
 - label: ERR_VMC_LBA_RANGE_CONTINUE
   string: VMC %s（插槽 %d）超出原生核心支持的磁盘范围。不使用此卡继续吗？
 - label: ERR_VMC_LAYOUT_CONTINUE
@@ -1522,8 +1461,7 @@ IP。
 - label: ERR_VMC_PFS_LIMIT_CONTINUE
   string: VMC %s（插槽 %d）超出原生核心的 PFS 块映射上限。不使用此卡继续吗？
 - label: VMC_PFS_LIMIT_ON_CREATE
-  string: VMC 已创建，但硬盘将其存成的碎片数超过原生核心能映射的数量，因此启动时会跳过它并使用实体记忆卡。请在 OPL 
-分区腾出空间后重新创建。
+  string: VMC 已创建，但硬盘将其存成的碎片数超过原生核心能映射的数量，因此启动时会跳过它并使用实体记忆卡。请在 OPL 分区腾出空间后重新创建。
 - label: MODE8
   string: 模式 8
 - label: HINT_MODE8
@@ -1533,7 +1471,7 @@ IP。
 - label: NEUTRINO_VMC_FRAG_BUDGET_CONTINUE
   string: 游戏和 VMC 文件共占 %d/%d 个碎片，超出 Neutrino 的共享上限。跳过 VMC %s，改用插槽 %d 的实体记忆卡吗？
 - label: VMC_REBUILD
-  string: "重建"
+  string: 重建
 - label: HINT_VMC_REBUILD
   string: 将此卡复制为原生核心可用的单个连续文件。运行时需要一份副本的空间。
 - label: VMC_FILE_NEEDS_REBUILD
@@ -1560,86 +1498,62 @@ IP。
   string: 无法读取 discs.txt。每行一个 CUE 文件名（最多 16 个），所有光盘都放在游戏文件夹中。
 - label: EMBER_DISC_ARGS_TOO_LONG
   string: 所选光盘的启动参数过长。请缩短游戏文件夹名或 CUE 文件名。
-
 - comment: VMC dialog button (RIPPS2) that opens the list of saves inside the card, and that dialog's title.
   label: VMC_SAVES
   string: 存档
-
 - label: HINT_VMC_SAVES
   string: 此卡上的存档。可复制到驱动器上的文件夹、复制回卡中，或删除其中一个。
-
 - comment: VMC Saves dialog row, the saves on the card.
   label: VMC_ON_CARD
   string: 卡中
-
 - label: HINT_VMC_ON_CARD
   string: 用左右键选择卡中的存档，然后选择复制出或删除。
-
 - comment: VMC Saves dialog row, the card's free space.
   label: VMC_FREE
   string: 剩余
-
 - comment: VMC Saves dialog row, the save folders next to the card.
   label: VMC_IN_FOLDER
   string: 文件夹中
-
 - label: HINT_VMC_IN_FOLDER
   string: 用左右键选择存档文件夹或 .psu 文件，然后选择复制入。
-
 - comment: VMC Saves dialog row, the folder that holds the copied-out saves.
   label: VMC_FOLDER
   string: 文件夹
-
 - comment: VMC Saves dialog button, copies the picked save from the card into the folder.
   label: VMC_EXPORT
   string: 复制出
-
 - label: HINT_VMC_EXPORT
   string: 将所选存档作为独立的存档文件夹复制到文件夹中。记忆卡不变。
-
 - comment: VMC Saves dialog button, copies the picked save folder into the card.
   label: VMC_IMPORT
   string: 复制入
-
 - label: HINT_VMC_IMPORT
   string: 将所选存档文件夹或 .psu 文件复制到卡中。
-
 - label: HINT_VMC_SAVE_DELETE
   string: 从卡中删除所选存档。
-
 - comment: VMC Saves dialog. 1st %s is the save's folder name, 2nd the folder it was copied to.
   label: VMC_SAVE_EXPORTED
-  string: "%s 已复制到 %s。"
-
+  string: '%s 已复制到 %s。'
 - comment: VMC Saves dialog. %s is the save's folder name.
   label: VMC_SAVE_IMPORTED
-  string: "%s 已复制到卡中。"
-
+  string: '%s 已复制到卡中。'
 - comment: VMC Saves dialog. %s is the save's folder name.
   label: VMC_SAVE_DELETE_CONFIRM
-  string: "从此卡删除 %s 吗？此操作无法撤销。"
-
+  string: 从此卡删除 %s 吗？此操作无法撤销。
 - label: VMC_SAVES_ERR_NOT_CARD
   string: 此文件不是可读取的 PS2 记忆卡镜像。
-
 - label: VMC_SAVES_ERR_READ_ONLY
   string: 此卡镜像含 ECC 数据（PCSX2 记忆卡）。可以复制出存档，但无法在此修改。
-
 - label: VMC_SAVES_ERR_NO_ROOM
   string: 卡上没有足够空间存放此存档。
-
 - label: VMC_SAVES_ERR_EXISTS
   string: 已有同名存档。
-
 - label: VMC_SAVES_ERR_TOO_BIG
   string: 此存档对记忆卡来说太大、文件超过 64 个，或名称超过 32 个字符。
-
 - label: VMC_SAVES_ERR_WRITE
   string: 无法写入存档。驱动器已满或写保护？
-
 - label: VMC_SAVES_ERR_READ
   string: 无法读取卡镜像，或其表已损坏。
-
 - label: FONT_SIZE
   string: 字体大小
 - label: HINT_FONT_SIZE
@@ -1663,7 +1577,7 @@ IP。
 - label: HINT_RA_BADGE_SUFFIX
   string: 前缀在名称前加上 "RA "，后缀在名称后加上 " [RA]"。两者都保持字母顺序。
 - label: SAVE_ICONS
-  string: "3D 存档图标"
+  string: 3D 存档图标
 - label: HINT_SAVE_ICONS
   string: 在主题留有位置的地方显示所选游戏的旋转存档图标。先读取游戏的 VMC，再读取记忆卡。
 - label: NETBOOT_RESTART_NOW
@@ -1671,11 +1585,9 @@ IP。
 - label: HINT_NET_PROTOCOL
   string: RiptOPL 使用哪种网络服务：SMB 共享、UDPFS、UDPBD、HTTP 或 NFS 导出。从已在运行的服务切换走需要重启。
 - label: HINT_UDPFS_ACCESS
-  string: 仅 UDPFS。“文件”从服务器的游戏文件夹读取单独的 ISO；IMG 把磁盘镜像当作驱动器读取。SMB 和 HTTP 
-始终使用“文件”，UDPBD 始终使用 IMG。
+  string: 仅 UDPFS。“文件”从服务器的游戏文件夹读取单独的 ISO；IMG 把磁盘镜像当作驱动器读取。SMB 和 HTTP 始终使用“文件”，UDPBD 始终使用 IMG。
 - label: HINT_SMB_VERSION
-  string: SMB2 适用于 Windows、Samba、NAS 或 PS2 Servers 中的 SMBv2/SMBv3 卡片（服务器要求时会升到 SMB 3）。SMBv1 适用于 
-PS2 Servers 中的 SMBv1 卡片或旧服务器。
+  string: SMB2 适用于 Windows、Samba、NAS 或 PS2 Servers 中的 SMBv2/SMBv3 卡片（服务器要求时会升到 SMB 3）。SMBv1 适用于 PS2 Servers 中的 SMBv1 卡片或旧服务器。
 - label: HINT_NET_ADVANCED
   string: 解锁以太网连接模式和 SMB 端口的编辑。
 - label: HINT_ETH_LINK_MODE
@@ -1773,8 +1685,7 @@ PS2 Servers 中的 SMBv1 卡片或旧服务器。
 - label: HINT_NOTIFICATIONS
   string: 加载配置、主题或语言文件时的简短通知。
 - label: HINT_AUTOSORT
-  string: “A 到 Z”按标题排序。“最近游玩”把最近的 10 个游戏放在最前面，最新的在最上方，其余按 A 到 Z 
-排在后面。“关闭”保持找到时的顺序。
+  string: “A 到 Z”按标题排序。“最近游玩”把最近的 10 个游戏放在最前面，最新的在最上方，其余按 A 到 Z 排在后面。“关闭”保持找到时的顺序。
 - label: HINT_AUTOREFRESH
   string: 无需手动刷新即可加入新连接设备上的游戏。
 - label: HINT_COVERART
@@ -1824,20 +1735,15 @@ PS2 Servers 中的 SMBv1 卡片或旧服务器。
 - label: HINT_ETHPREFIX
   string: SMB 共享上存放游戏文件夹的子文件夹。留空使用共享根目录。
 - label: HINT_HDDGAMELISTCACHE
-  string: 开：内置硬盘会用上次保存的游戏列表打开，游戏显示得更快。在电脑上添加或删除游戏后，请在游戏列表中按 SELECT 
-重新读取硬盘。关 (默认)：每次启动都读取硬盘。
+  string: 开：内置硬盘会用上次保存的游戏列表打开，游戏显示得更快。在电脑上添加或删除游戏后，请在游戏列表中按 SELECT 重新读取硬盘。关 (默认)：每次启动都读取硬盘。
 - label: HINT_BDMCACHE
-  string: 只在游戏运行时起作用，与游戏列表无关。游戏的小块光盘读取来自这么多个 2 KB 块的缓冲区 (16 = 32 
-KB)。也用于内置硬盘 (exFAT)、PC CARD CF 和 UDPFS。0 为关闭。除非游戏出现异常，否则请保持 16。
+  string: 只在游戏运行时起作用，与游戏列表无关。游戏的小块光盘读取来自这么多个 2 KB 块的缓冲区 (16 = 32 KB)。也用于内置硬盘 (exFAT)、PC CARD CF 和 UDPFS。0 为关闭。除非游戏出现异常，否则请保持 16。
 - label: HINT_HDDCACHE
-  string: 只在游戏运行时起作用，与游戏列表无关。游戏的小块光盘读取来自这么多个 2 KB 块的缓冲区 (8 = 16 KB)。0 
-为关闭。除非游戏出现异常，否则请保持 8。
+  string: 只在游戏运行时起作用，与游戏列表无关。游戏的小块光盘读取来自这么多个 2 KB 块的缓冲区 (8 = 16 KB)。0 为关闭。除非游戏出现异常，否则请保持 8。
 - label: HINT_SMBCACHE
-  string: 只在游戏运行时起作用，与游戏列表无关。游戏的小块光盘读取来自这么多个 2 KB 块的缓冲区 (16 = 32 KB)。0 
-为关闭。除非游戏出现异常，否则请保持 16。
+  string: 只在游戏运行时起作用，与游戏列表无关。游戏的小块光盘读取来自这么多个 2 KB 块的缓冲区 (16 = 32 KB)。0 为关闭。除非游戏出现异常，否则请保持 16。
 - label: HINT_CORE_LOADER
-  string: 两者都可用时此游戏使用的核心。HTTP 仅限 <OPL>。默认跟随 PS2 游戏 中的 默认加载器核心。使用 RA 套件时，UDPFS 
-上的 默认 为 Neutrino。
+  string: 两者都可用时此游戏使用的核心。HTTP 仅限 <OPL>。默认跟随 PS2 游戏 中的 默认加载器核心。使用 RA 套件时，UDPFS 上的 默认 为 Neutrino。
 - label: HINT_DMA_MODE
   string: 此游戏的内置硬盘传输模式。游戏卡顿或卡死时调低。
 - label: HINT_DNAS_GAMEID
@@ -1849,104 +1755,99 @@ KB)。也用于内置硬盘 (exFAT)、PC CARD CF 和 UDPFS。0 为关闭。除�
 - label: HINT_VMC_DEFINE
   string: 选择、创建或调整此插槽虚拟记忆卡的大小。
 - label: HINT_VMC_ACTION
-  string: "“使用通用”给此插槽一张共享记忆卡；“重置”清除选择。"
+  string: “使用通用”给此插槽一张共享记忆卡；“重置”清除选择。
 - label: HINT_VMC_NAME
-  string: "记忆卡文件的名称，存放在 VMC 文件夹中。"
+  string: 记忆卡文件的名称，存放在 VMC 文件夹中。
 - label: HINT_VMC_CREATE
-  string: "创建记忆卡，或为它应用新大小。"
+  string: 创建记忆卡，或为它应用新大小。
 - label: HINT_VMC_DELETE
-  string: "删除这个记忆卡文件。"
+  string: 删除这个记忆卡文件。
 - label: HINT_SETTINGS_SOURCE
-  string: "“全局”使用共用设置；“按游戏”只为这个游戏保存。"
+  string: “全局”使用共用设置；“按游戏”只为这个游戏保存。
 - label: HINT_PADMACRO_TOGGLE
-  string: "“按住时”只在你按住按键时减慢摇杆；“按键切换”用按键开关。"
+  string: “按住时”只在你按住按键时减慢摇杆；“按键切换”用按键开关。
 - label: HINT_SFX
-  string: "菜单音效。"
+  string: 菜单音效。
 - label: HINT_BOOT_SND
-  string: "RiptOPL 启动时播放声音。"
+  string: RiptOPL 启动时播放声音。
 - label: HINT_BGM
-  string: "播放主题的音乐，或你的默认主题音乐文件。"
+  string: 播放主题的音乐，或你的默认主题音乐文件。
 - label: HINT_SFX_VOLUME
-  string: "菜单音效的音量。"
+  string: 菜单音效的音量。
 - label: HINT_BOOT_SND_VOLUME
-  string: "启动声音的音量。"
+  string: 启动声音的音量。
 - label: HINT_BGM_VOLUME
-  string: "背景音乐的音量。"
+  string: 背景音乐的音量。
 - label: HINT_SCROLL
-  string: "按住方向时列表滚动的速度。"
+  string: 按住方向时列表滚动的速度。
 - label: HINT_SELECTBUTTON
-  string: "哪个按键确认：叉或圆圈。"
+  string: 哪个按键确认：叉或圆圈。
 - label: HINT_XSENSITIVITY
-  string: "左摇杆左右移动光标的灵敏度。关闭则忽略它。"
+  string: 左摇杆左右移动光标的灵敏度。关闭则忽略它。
 - label: HINT_YSENSITIVITY
-  string: "左摇杆上下移动光标的灵敏度。关闭则忽略它。"
+  string: 左摇杆上下移动光标的灵敏度。关闭则忽略它。
 - label: HINT_PADEMU_GLOBAL
-  string: "为所有游戏启用 USB 或蓝牙的 DualShock 3/4 以及多分插。"
+  string: 为所有游戏启用 USB 或蓝牙的 DualShock 3/4 以及多分插。
 - label: HINT_PADMACRO_GLOBAL
-  string: "为所有游戏启用摇杆减速、轴反转和连发。"
+  string: 为所有游戏启用摇杆减速、轴反转和连发。
 - label: HINT_COVERFLOW_COUNT
-  string: "RIPFLOW 在所选封面两侧各显示多少个封面。"
+  string: RIPFLOW 在所选封面两侧各显示多少个封面。
 - label: HINT_COVERFLOW_SCALE
-  string: "RIPFLOW 中所选封面相对于其他封面的大小。"
+  string: RIPFLOW 中所选封面相对于其他封面的大小。
 - label: HINT_COVERFLOW_ANIM
-  string: "在封面流中移动时封面滑动的速度。"
+  string: 在封面流中移动时封面滑动的速度。
 - label: HINT_COVERFLOW_DIM
-  string: "让两侧的封面变暗。"
+  string: 让两侧的封面变暗。
 - label: HINT_NARGS_QB
-  string: "Quick Boot：跳过 Neutrino 自己的启动画面。在这里开启时，每个游戏都会发送；关闭时，RiptOPL 仍会为需要它的 
-USB、iLink 和网络游戏自动发送。"
+  string: Quick Boot：跳过 Neutrino 自己的启动画面。在这里开启时，每个游戏都会发送；关闭时，RiptOPL 仍会为需要它的 USB、iLink 和网络游戏自动发送。
 - label: HINT_NARGS_DBC
-  string: "调试颜色：Neutrino 在每个加载步骤用一种颜色填满屏幕，拍张照片就能看出游戏停在哪里。"
+  string: 调试颜色：Neutrino 在每个加载步骤用一种颜色填满屏幕，拍张照片就能看出游戏停在哪里。
 - label: HINT_NARGS_LOGO
-  string: "在游戏前显示 PS2 标志（再重启一次 IOP，某些 iLink 驱动器需要）。在这里关闭时，RiptOPL 遵循 游戏启动 > PS2 
-标志，并且从不为 MMCE 或网络游戏发送。"
+  string: 在游戏前显示 PS2 标志（再重启一次 IOP，某些 iLink 驱动器需要）。在这里关闭时，RiptOPL 遵循 游戏启动 > PS2 标志，并且从不为 MMCE 或网络游戏发送。
 - label: HINT_NARGS_CWD
-  string: "游戏视为自己目录的文件夹。留空：Neutrino 的默认值。"
+  string: 游戏视为自己目录的文件夹。留空：Neutrino 的默认值。
 - label: HINT_NARGS_CFG
-  string: "你自己的 Neutrino 配置文件（-cfg）。留空：Neutrino 自带的。"
+  string: 你自己的 Neutrino 配置文件（-cfg）。留空：Neutrino 自带的。
 - label: HINT_NARGS_ELF
-  string: "启动这个 ELF，而不是光盘指定的启动文件。留空：游戏自己的。"
+  string: 启动这个 ELF，而不是光盘指定的启动文件。留空：游戏自己的。
 - label: HINT_NARGS_ATA0
-  string: "PS2 硬盘的镜像文件，用于使用硬盘的游戏。请放在游戏所在的设备上，并填写其在该设备上的路径，例如 
-HDD/hdd0.img。内置硬盘、SMB 或 NFS 上的游戏无法使用。"
+  string: PS2 硬盘的镜像文件，用于使用硬盘的游戏。请放在游戏所在的设备上，并填写其在该设备上的路径，例如 HDD/hdd0.img。内置硬盘、SMB 或 NFS 上的游戏无法使用。
 - label: HINT_NARGS_ATA0ID
-  string: "虚拟硬盘的 ID 文件。游戏不需要它，只有 HDD-OSD 这类检查原装硬盘的软件才需要。"
+  string: 虚拟硬盘的 ID 文件。游戏不需要它，只有 HDD-OSD 这类检查原装硬盘的软件才需要。
 - label: HINT_NARGS_ATA1
-  string: "第二个硬盘的镜像。Neutrino 会接受它，但目前只运行第一个。"
+  string: 第二个硬盘的镜像。Neutrino 会接受它，但目前只运行第一个。
 - label: HINT_OSD_ENABLE
-  string: "把下面的设置传给游戏。关闭则使用主机自己的设置。"
+  string: 把下面的设置传给游戏。关闭则使用主机自己的设置。
 - label: HINT_OSD_TVASPECT
-  string: "传给游戏的电视比例。"
+  string: 传给游戏的电视比例。
 - label: HINT_OSD_VMODE
-  string: "传给游戏的视频模式。"
+  string: 传给游戏的视频模式。
 - label: DNAS_ID
   string: DNAS ID
 - label: NEUTRINO_SHOW_ARGS
   string: 显示启动参数
 - label: HINT_NEUTRINO_SHOW_ARGS
-  string: "每次通过 Neutrino 启动前，显示 Neutrino 将收到的全部参数并询问是否继续。返回会回到菜单而不启动。"
+  string: 每次通过 Neutrino 启动前，显示 Neutrino 将收到的全部参数并询问是否继续。返回会回到菜单而不启动。
 - label: NEUTRINO_ARGS_CONFIRM
-  string: "Neutrino 将使用这些参数启动。启动吗？"
+  string: Neutrino 将使用这些参数启动。启动吗？
 - label: HINT_NARGS_EXTRA
-  string: "其他 Neutrino 参数，以空格分隔，在上面所有参数之后发送。RiptOPL 总会为游戏的驱动器和 ISO 加上 -bsd 和 
--dvd，为其插槽 1 的 VMC 加上 -mc0，为其视频模式加上 -gsm，以及游戏自己的兼容模式。在上面有专属行的参数（例如 
--logo）保存时会移到那一行，并且照常发送。"
+  string: 其他 Neutrino 参数，以空格分隔，在上面所有参数之后发送。RiptOPL 总会为游戏的驱动器和 ISO 加上 -bsd 和 -dvd，为其插槽 1 的 VMC 加上 -mc0，为其视频模式加上 -gsm，以及游戏自己的兼容模式。在上面有专属行的参数（例如 -logo）保存时会移到那一行，并且照常发送。
 - label: NEUTRINO_CHEATS_WRITE_FAILED
-  string: "无法把金手指列表保存到 Neutrino 文件夹，因此 Neutrino 无法使用。不带金手指启动吗？"
+  string: 无法把金手指列表保存到 Neutrino 文件夹，因此 Neutrino 无法使用。不带金手指启动吗？
 - label: HINT_ENABLE_PCCF
-  string: "早期日版 PS2 的 PC CARD CompactFlash。仅限原生 PS2 游戏；CF 需要独占 PC CARD。重启后释放。"
+  string: 早期日版 PS2 的 PC CARD CompactFlash。仅限原生 PS2 游戏；CF 需要独占 PC CARD。重启后释放。
 - label: PCCF_GAMES
-  string: "PC CARD CF 游戏"
+  string: PC CARD CF 游戏
 - label: PCCF_UNAVAILABLE
-  string: "CF 不可用：需要带 PC CARD 的早期日版 PS2、兼容的卡，并且没有已启用的 DEV9/硬盘/网络驱动。"
+  string: CF 不可用：需要带 PC CARD 的早期日版 PS2、兼容的卡，并且没有已启用的 DEV9/硬盘/网络驱动。
 - label: PCCF_UNSUPPORTED_GAME
-  string: "CF 目前只支持原生 PS2 游戏。CF 上的 VMC、PS1 加载和网络成就不可用。"
+  string: CF 目前只支持原生 PS2 游戏。CF 上的 VMC、PS1 加载和网络成就不可用。
 - label: HINT_ENABLE_DVR
-  string: "实验性的 DESR DVR ISO 发现。需要开启硬盘来源；启动游戏需要外部支持 DVR 的 Neutrino。"
+  string: 实验性的 DESR DVR ISO 发现。需要开启硬盘来源；启动游戏需要外部支持 DVR 的 Neutrino。
 - label: NEUTRINO_DVR_BACKEND_OVERRIDE
-  string: "DVR 启动会自行选择后端。请从 Neutrino 的全局和单游戏参数中移除 -bsd= 和 -bsdfs=。"
+  string: DVR 启动会自行选择后端。请从 Neutrino 的全局和单游戏参数中移除 -bsd= 和 -bsdfs=。
 - label: NEUTRINO_PADEMU_WARN
-  string: "使用 Neutrino 时无法模拟手柄。请使用 PS2 手柄，或支持 <OPL> 核心的来源。"
+  string: 使用 Neutrino 时无法模拟手柄。请使用 PS2 手柄，或支持 <OPL> 核心的来源。
 - label: RA_MODE
   string: RA 模式
 - label: HINT_RA_MODE
@@ -1954,574 +1855,446 @@ HDD/hdd0.img。内置硬盘、SMB 或 NFS 上的游戏无法使用。"
 - label: RA_HOST_IP
   string: RA 伴侣 IP（0.0.0.0 = 自动）
 - label: HINT_RA_HOST_IP
-  string: "可选的专用 RetroAchievements 电脑 IPv4。使用 0.0.0.0 表示旧的 SMB/HTTP 备用方式或 Xerabora 
-自动发现。不影响游戏服务器设置。"
-
-# RA: a UDPFS protocol is selected but its network module has not loaded yet.
+  string: 可选的专用 RetroAchievements 电脑 IPv4。使用 0.0.0.0 表示旧的 SMB/HTTP 备用方式或 Xerabora 自动发现。不影响游戏服务器设置。
 - label: RA_UDPFS_LOAD_FIRST
-  string: "请先打开一次 UDPFS 页面以加载其网络模块，然后重试。"
-
+  string: 请先打开一次 UDPFS 页面以加载其网络模块，然后重试。
 - label: RA_WL_NOT_SAVED
-  string: "无法保存追踪列表。请确认游戏所在设备或共享可写，然后再检查一次。"
-
+  string: 无法保存追踪列表。请确认游戏所在设备或共享可写，然后再检查一次。
 - label: CAD_UNTRACKED
-  string: "Caduceus 尚未就绪。这次不带成就启动。"
+  string: Caduceus 尚未就绪。这次不带成就启动。
 - label: RA_CADUCEUS_OFFLINE
   string: Caduceus 的 RA 会话处于离线状态。
 - label: RA_CADUCEUS_SIGN_IN
   string: 请在 Caduceus 中登录 RetroAchievements 后重试。
 - label: RA_EXPERIMENTAL_CARDS
-  string: "实验性卡片"
+  string: 实验性卡片
 - label: HINT_RA_EXPERIMENTAL_CARDS
-  string: "PS2 游戏内的实验性成就卡片。可能闪烁或导致游戏卡死。关闭则使用金色脉冲。下次启动游戏时生效。"
+  string: PS2 游戏内的实验性成就卡片。可能闪烁或导致游戏卡死。关闭则使用金色脉冲。下次启动游戏时生效。
 - label: CAD_ACHIEVEMENTS
-  string: "Caduceus 成就"
+  string: Caduceus 成就
 - label: CAD_VIEW_ACHIEVEMENTS
-  string: "查看成就"
+  string: 查看成就
 - label: CAD_BACK
-  string: "返回"
+  string: 返回
 - label: CAD_BACK_REFRESH
-  string: "返回会回到 OPL。Select 刷新本页。"
+  string: 返回会回到 OPL。Select 刷新本页。
 - label: CAD_CONNECTION_ERROR
-  string: "无法查询 Caduceus。请检查连接，然后按 Select 重试。"
+  string: 无法查询 Caduceus。请检查连接，然后按 Select 重试。
 - label: CAD_EARNED
-  string: "已获得"
+  string: 已获得
 - label: CAD_EMPTY_FILTER
-  string: "没有符合此筛选条件的成就。"
+  string: 没有符合此筛选条件的成就。
 - label: CAD_EMPTY_LIBRARY
-  string: "此账号中没有有进度的游戏。"
+  string: 此账号中没有有进度的游戏。
 - label: CAD_FILTER_ALL
-  string: "全部"
+  string: 全部
 - label: CAD_GAMES
-  string: "账号中有 %d 个游戏"
+  string: 账号中有 %d 个游戏
 - label: CAD_GAME_CONTROLS
-  string: "L1/R1：翻页   方块：筛选   Select：刷新"
+  string: L1/R1：翻页   方块：筛选   Select：刷新
 - label: CAD_GAME_PROGRESS
-  string: "%d / %d 个成就  |  硬核 %d"
+  string: '%d / %d 个成就  |  硬核 %d'
 - label: CAD_HARDCORE
-  string: "硬核"
+  string: 硬核
 - label: CAD_HASH_UNSUPPORTED
-  string: "此格式无法计算哈希。请改为浏览账号游戏库。"
+  string: 此格式无法计算哈希。请改为浏览账号游戏库。
 - label: CAD_HEADING
-  string: "成就"
+  string: 成就
 - label: CAD_LIBRARY
-  string: "RetroAchievements 账号游戏库"
+  string: RetroAchievements 账号游戏库
 - label: CAD_LIBRARY_CONTROLS
-  string: "L1/R1：翻页   确认：打开   Select：刷新"
+  string: L1/R1：翻页   确认：打开   Select：刷新
 - label: CAD_LOADING
-  string: "正在加载成就..."
+  string: 正在加载成就...
 - label: CAD_LOCKED
-  string: "未解锁"
+  string: 未解锁
 - label: CAD_ONE_GAME
-  string: "账号中有 %d 个游戏"
+  string: 账号中有 %d 个游戏
 - label: CAD_PAIR
-  string: "请登录 Caduceus，并在你的 SMB 共享上配对 ART/CADUCEUS.KEY。"
+  string: 请登录 Caduceus，并在你的 SMB 共享上配对 ART/CADUCEUS.KEY。
 - label: CAD_PAIR_UDPFS
-  string: "无法连接 Caduceus。请在 PS2-Servers 共享的文件夹中配对 ART/CADUCEUS.KEY，并设置 RA 伴侣 IP。"
+  string: 无法连接 Caduceus。请在 PS2-Servers 共享的文件夹中配对 ART/CADUCEUS.KEY，并设置 RA 伴侣 IP。
 - label: CAD_POINTS
-  string: "%d 分  |  %s"
+  string: '%d 分  |  %s'
 - label: CAD_PROGRESS
-  string: "已获得 %d / %d  |  %s"
-
-# RA Caduceus browser: UDPFS IMG has no shared folder for ART/CADUCEUS.KEY.
+  string: 已获得 %d / %d  |  %s
 - label: CAD_UDPFS_IMG
-  string: "Caduceus 浏览器需要 SMB 或 UDPFS“文件”：UDPFS IMG 没有可存放其密钥的共享文件夹。"
+  string: Caduceus 浏览器需要 SMB 或 UDPFS“文件”：UDPFS IMG 没有可存放其密钥的共享文件夹。
 - label: CAD_UNKNOWN_GAME
-  string: "这个游戏不在 Caduceus 目录中。请在电脑上刷新目录。"
+  string: 这个游戏不在 Caduceus 目录中。请在电脑上刷新目录。
 - label: CAD_USE_LIBRARY
-  string: "请在主菜单中通过 Caduceus 成就浏览这个游戏。"
+  string: 请在主菜单中通过 Caduceus 成就浏览这个游戏。
 - label: XERA_ACHIEVEMENTS
-  string: "RetroAchievements 游戏库（xeRAbora）"
+  string: RetroAchievements 游戏库（xeRAbora）
 - label: XERA_CONNECTION_ERROR
-  string: "无法从 xeRAbora 读取列表。按 Select 重试。"
+  string: 无法从 xeRAbora 读取列表。按 Select 重试。
 - label: XERA_NOT_PLAYED
-  string: "尚不在你的 RetroAchievements 游戏库中。带成就玩一次，然后按 Select。"
+  string: 尚不在你的 RetroAchievements 游戏库中。带成就玩一次，然后按 Select。
 - label: XERA_OPEN_NETWORK
-  string: "无法连接 xeRAbora。请在其设置中开启 OPEN TO THE NETWORK，并检查 RA 伴侣 IP 和电脑防火墙。"
+  string: 无法连接 xeRAbora。请在其设置中开启 OPEN TO THE NETWORK，并检查 RA 伴侣 IP 和电脑防火墙。
 - label: XERA_UNKNOWN_GAME
-  string: "xeRAbora 不认识这个镜像。请先运行 RA 游戏支持检查。"
+  string: xeRAbora 不认识这个镜像。请先运行 RA 游戏支持检查。
 - label: XERA_USE_LIBRARY
-  string: "请在主菜单中通过 RetroAchievements 游戏库浏览这个游戏。"
-# RA Xerabora browser: the HTTPS game-ID lookup needs the console clock.
+  string: 请在主菜单中通过 RetroAchievements 游戏库浏览这个游戏。
 - label: XERA_SET_CLOCK
-  string: "尚不在你的 RetroAchievements 游戏库中。请在系统设置中设置主机时钟以查看完整列表，或带成就玩一次。"
-# RA through Neutrino: the RA kit's ORBIT runtime cannot take this launch (sysNeutrinoPrepareRA).
+  string: 尚不在你的 RetroAchievements 游戏库中。请在系统设置中设置主机时钟以查看完整列表，或带成就玩一次。
 - label: RA_NEUTRINO_UNTRACKED
-  string: "这次启动无法使用 Neutrino RA。请检查 RA 运行模块、伴侣 IP 和已保存的追踪列表。将不带成就启动。"
-# RA through Neutrino skips HD Loader (APA) games, as NULD does; the OPL core still tracks them.
+  string: 这次启动无法使用 Neutrino RA。请检查 RA 运行模块、伴侣 IP 和已保存的追踪列表。将不带成就启动。
 - label: RA_NEUTRINO_HDL_UNTRACKED
-  string: "Neutrino 不追踪硬盘（HD Loader）游戏的成就。将不带成就启动。OPL 核心会追踪。"
-# RA PS1: rapops in POPS/MODULE_9.IRX for tracked USB VCD launches (rapopslaunch.cpp); the clean-up
-# prompts run in every edition, since a module an RA launch left behind would start with any POPStarter.
+  string: Neutrino 不追踪硬盘（HD Loader）游戏的成就。将不带成就启动。OPL 核心会追踪。
 - label: PS1_RA_USB_REQUIRED
-  string: "PS1 成就需要通过 POPStarter 运行 USB 上的 VCD"
+  string: PS1 成就需要通过 POPStarter 运行 USB 上的 VCD
 - label: PS1_RA_REMOVE_PREVIOUS
-  string: "无法移除之前的 PS1 成就模块"
+  string: 无法移除之前的 PS1 成就模块
 - label: PS1_RA_PREPARE_FAILED
-  string: "无法准备 PS1 成就。请保留或移动 POPS/MODULE_9.IRX，并检查设备的写入权限。"
+  string: 无法准备 PS1 成就。请保留或移动 POPS/MODULE_9.IRX，并检查设备的写入权限。
 - label: PS1_RA_CLEAN_DELETE
-  string: "未使用的 RiptOPL RA 模块：POPS/MODULE_9.IRX。删除它以便干净启动吗？"
+  string: 未使用的 RiptOPL RA 模块：POPS/MODULE_9.IRX。删除它以便干净启动吗？
 - label: PS1_RA_CLEAN_FAILED
-  string: "无法删除未使用的 RA 模块。"
+  string: 无法删除未使用的 RA 模块。
 - label: PS1_RA_CLEAN_CONTINUE
-  string: "仍要继续吗？残留的 RA 模块可能发送过时的遥测。选否会取消启动。"
-- comment: Shown while an MMCE (SD2PSX) loads or creates the game's memory card after a Game ID switch. %d is seconds 
-waited.
+  string: 仍要继续吗？残留的 RA 模块可能发送过时的遥测。选否会取消启动。
+- comment: Shown while an MMCE (SD2PSX) loads or creates the game's memory card after a Game ID switch. %d is seconds waited.
   label: MMCE_GAMEID_CARD_WAIT
-  string: "MMCE 正在准备此游戏的记忆卡（%d 秒）。完成后游戏开始；按 START 立即开始。"
-- comment: Asked before a POPSTARTER (PS1) launch when Sony's POPS files are missing. 1st %s is the missing files, then 
-the device root and the POPS folder name.
+  string: MMCE 正在准备此游戏的记忆卡（%d 秒）。完成后游戏开始；按 START 立即开始。
+- comment: Asked before a POPSTARTER (PS1) launch when Sony's POPS files are missing. 1st %s is the missing files, then the device root and the POPS folder name.
   label: POPS_FILES_MISSING
-  string: "POPSTARTER 需要 Sony 的 POPS 文件，以下缺失：%s（位于 %s%s）。缺少它们游戏会黑屏。仍然启动吗？"
+  string: POPSTARTER 需要 Sony 的 POPS 文件，以下缺失：%s（位于 %s%s）。缺少它们游戏会黑屏。仍然启动吗？
 - comment: Sort Games setting value. Sorts game lists by title.
   label: SORT_AZ
-  string: "A 到 Z"
+  string: A 到 Z
 - comment: Sort Games setting value. The last games played first, then the rest A to Z.
   label: SORT_LAST_PLAYED
-  string: "最近游玩"
+  string: 最近游玩
 - comment: Toast when L3 on the Favorites page reaches the list of the last games played.
   label: VIEW_RECENT
-  string: "正在显示最近游玩"
+  string: 正在显示最近游玩
 - comment: Start menu item. Moves the cursor to a random game on the current page.
   label: RANDOM_GAME
-  string: "随机游戏"
+  string: 随机游戏
 - comment: Shown when Random Game is picked on a page with no games.
   label: RANDOM_GAME_NONE
-  string: "此页面没有可选的游戏。"
+  string: 此页面没有可选的游戏。
 - comment: Tab name of the one list of every game (the Favorites page while All Games List is on).
   label: ALL_GAMES
-  string: "全部游戏"
+  string: 全部游戏
 - comment: Library > Lists setting that turns the All Games page on.
   label: ALL_GAMES_LIST
-  string: "全部游戏列表"
+  string: 全部游戏列表
 - label: HINT_ALL_GAMES
-  string: "一个页面列出所有已启动设备的游戏，PS2、PS1 
-和应用程序都在一起。游戏已在此处的设备标签会隐藏。同一游戏在两个设备上时会显示各自的设备名。L3 
-在全部、PS2、PS1、应用、收藏和最近之间切换。"
+  string: 一个页面列出所有已启动设备的游戏，PS2、PS1 和应用程序都在一起。游戏已在此处的设备标签会隐藏。同一游戏在两个设备上时会显示各自的设备名。L3 在全部、PS2、PS1、应用、收藏和最近之间切换。
 - comment: Toast when L3 on the All Games page lands on every game.
   label: VIEW_ALL_GAMES
-  string: "正在显示全部游戏"
+  string: 正在显示全部游戏
 - comment: Toast when L3 on the All Games page lands on the favorites.
   label: VIEW_FAVORITES
-  string: "正在显示收藏"
+  string: 正在显示收藏
 - comment: Game menu item that takes a game off every list (RIPPS2 Hide Game).
   label: HIDE_GAME
-  string: "隐藏游戏"
+  string: 隐藏游戏
 - comment: Game menu item on a hidden game listed by Show Hidden Games.
   label: UNHIDE_GAME
-  string: "重新显示游戏"
+  string: 重新显示游戏
 - comment: Asked before a game is hidden. %s is the game's name.
   label: HIDE_GAME_CONFIRM
-  string: "隐藏 %s 吗？它会从所有列表中消失，包括全部游戏和收藏。设置 > 游戏库 > 列表 > 显示隐藏的游戏 可重新列出。"
+  string: 隐藏 %s 吗？它会从所有列表中消失，包括全部游戏和收藏。设置 > 游戏库 > 列表 > 显示隐藏的游戏 可重新列出。
 - comment: Toast after a game is hidden. %s is the game's name.
   label: GAME_HIDDEN
-  string: "已隐藏：%s"
+  string: 已隐藏：%s
 - comment: Toast after a hidden game is shown again. %s is the game's name.
   label: GAME_UNHIDDEN
-  string: "已重新显示：%s"
+  string: 已重新显示：%s
 - comment: The hidden list (hidden.txt on the game's device) could not be written.
   label: HIDDEN_SAVE_FAILED
-  string: "无法将隐藏列表写入游戏所在设备。是否写保护？"
+  string: 无法将隐藏列表写入游戏所在设备。是否写保护？
 - comment: The game's device keeps no hidden list (the network catalogue).
   label: HIDDEN_NO_LIST
-  string: "此设备无法保存隐藏列表。"
+  string: 此设备无法保存隐藏列表。
 - comment: Settings > Library > Lists setting that lists hidden games anyway.
   label: SHOW_HIDDEN_GAMES
-  string: "显示隐藏的游戏"
+  string: 显示隐藏的游戏
 - label: HINT_SHOW_HIDDEN_GAMES
-  string: "列出用隐藏游戏隐藏的游戏，以便从其菜单重新显示。每个设备有自己的 hidden.txt。"
+  string: 列出用隐藏游戏隐藏的游戏，以便从其菜单重新显示。每个设备有自己的 hidden.txt。
 - comment: First of the two questions before a game is deleted. %s is the game's name, then the numbers of files that go.
   label: DELETE_GAME_PLAN
-  string: "删除 %s 吗？将删除：%d 个游戏文件、%d 个设置文件、%d 张图片和 %d 个金手指文件。保留：其 VMC 存档。"
+  string: 删除 %s 吗？将删除：%d 个游戏文件、%d 个设置文件、%d 张图片和 %d 个金手指文件。保留：其 VMC 存档。
 - comment: Added to DELETE_GAME_PLAN when another copy of the game on the same device keeps its settings, art and cheats.
   label: DELETE_GAME_SHARED
-  string: "此设备上还有该游戏的另一份副本，因此其设置、图片和金手指保留。"
+  string: 此设备上还有该游戏的另一份副本，因此其设置、图片和金手指保留。
 - comment: Second question before a game is deleted. %s is the game's name.
   label: DELETE_GAME_LAST_CHECK
-  string: "最后确认：%s 将被永久删除，无法恢复。删除吗？"
+  string: 最后确认：%s 将被永久删除，无法恢复。删除吗？
 - comment: Toast after a game is deleted. %s is the game's name.
   label: GAME_DELETED
-  string: "已删除：%s"
+  string: 已删除：%s
 - comment: The game was deleted but some of its settings, art or cheat files could not be. %s is the game's name.
   label: GAME_DELETED_PARTLY
-  string: "已删除 %s，但部分设置、图片或金手指文件未能移除。"
+  string: 已删除 %s，但部分设置、图片或金手指文件未能移除。
 - comment: The game's files could not be deleted. %s is the game's name.
   label: GAME_DELETE_FAILED
-  string: "无法删除 %s。设备是否写保护？"
-
-- comment: Asked before a POPSTARTER (PS1) launch when this drive lacks Sony's POPS files and another drive has them 
-(RIPPS2 RIPPOPS). 1st %s is the folder they were found in, 2nd the files to copy, then the device root and the POPS 
-folder name.
+  string: 无法删除 %s。设备是否写保护？
+- comment: Asked before a POPSTARTER (PS1) launch when this drive lacks Sony's POPS files and another drive has them (RIPPS2 RIPPOPS). 1st %s is the folder they were found in, 2nd the files to copy, then the device root and the POPS folder name.
   label: POPS_COPY_OFFER
-  string: "Sony 的 POPS 文件位于 %s。将 %s 复制到 %s%s 并启动吗？"
-
+  string: Sony 的 POPS 文件位于 %s。将 %s 复制到 %s%s 并启动吗？
 - comment: Shown while one POPS file is copied before a PS1 launch. %s is the file name.
   label: POPS_COPYING
   string: 正在复制 %s...
-
-- comment: A POPS file could not be copied before a PS1 launch. 1st %s is the file, then the device root and the POPS 
-folder name.
+- comment: A POPS file could not be copied before a PS1 launch. 1st %s is the file, then the device root and the POPS folder name.
   label: POPS_COPY_FAILED
-  string: "%s 无法复制到 %s%s。驱动器已满或写保护？"
-
+  string: '%s 无法复制到 %s%s。驱动器已满或写保护？'
 - comment: Main menu item and page title for the drive status page (RIPPS2 build 114).
   label: DRIVE_STATUS
   string: 驱动器状态
-
 - comment: Shown while Drive Status asks each drive about itself.
   label: DRIVE_STATUS_SCANNING
   string: 正在查看驱动器...
-
-- comment: Drive Status, after a drive's name. 1st %s free space, 2nd %s total size, 3rd %s format (exFAT, FAT32), 4th %s 
-cluster size.
+- comment: Drive Status, after a drive's name. 1st %s free space, 2nd %s total size, 3rd %s format (exFAT, FAT32), 4th %s cluster size.
   label: DRIVE_STATUS_SPACE
-  string: "%s 剩余 / 共 %s（%s，%s 个簇）"
-
+  string: '%s 剩余 / 共 %s（%s，%s 个簇）'
 - comment: Drive Status, a BDM drive whose driver is the internal HDD formatted exFAT.
   label: DRIVE_STATUS_EXFAT_HDD
   string: 内置硬盘（exFAT）
-
 - comment: Drive Status, a BDM drive whose driver did not say what it is.
   label: DRIVE_STATUS_UNKNOWN
   string: 类型未知的驱动器
-
 - comment: Drive Status, the internal HDD with APA partitions. 1st %s free space, 2nd %s total size.
   label: DRIVE_STATUS_HDD
-  string: "内置硬盘（APA）：剩余 %s / 共 %s"
-
+  string: 内置硬盘（APA）：剩余 %s / 共 %s
 - comment: Drive Status, a PS2 memory card. %d the slot (1 or 2), then its free space in KB.
   label: DRIVE_STATUS_MC
-  string: "记忆卡 %d：剩余 %d KB"
-
+  string: 记忆卡 %d：剩余 %d KB
 - comment: Drive Status when no drive is started yet.
   label: DRIVE_STATUS_NONE
   string: 尚未启动任何驱动器。请在其页面上启动，或在设置中设为自动。
-
 - comment: Drive Status, last line. %s is the folder the settings are read from and saved to.
   label: DRIVE_STATUS_SETTINGS
-  string: "设置：%s"
-
+  string: 设置：%s
 - comment: Drive Status button that writes the hardware log to DIAG.TXT.
   label: SAVE_DIAGNOSTICS
   string: 保存诊断信息
-
 - comment: Hint for the Save Diagnostics button.
   label: HINT_SAVE_DIAGNOSTICS
   string: 将 RiptOPL 记录的手柄、驱动器、MMCE 卡和最近启动的信息写入设置文件夹中的 DIAG.TXT。提交错误报告时请附上。
-
 - comment: After Save Diagnostics. %s is the file's path.
   label: DIAG_SAVED
-  string: "诊断信息位于 %s。"
-
+  string: 诊断信息位于 %s。
 - comment: Save Diagnostics could not write the file. %s is the file's path.
   label: DIAG_SAVE_FAILED
-  string: "无法将诊断信息写入 %s。设备是否写保护？"
-- comment: Hint of Theme View. List, Coverflow (3), Coverflow (5), PSBBN Flow, Grid and Grid (7x2) are the choices' 
-names, shown untranslated.
+  string: 无法将诊断信息写入 %s。设备是否写保护？
+- comment: Hint of Theme View. List, Coverflow (3), Coverflow (5), PSBBN Flow, Grid and Grid (7x2) are the choices' names, shown untranslated.
   label: HINT_THEME_VIEW
-  string: "主题显示游戏的方式：List、3 或 5 张封面的 Coverflow、PSBBN Flow、Grid，或每页 14 张封面的 Grid 
-(7x2)。在主页面长按 L3 切换。没有该视图的主题使用其默认视图。"
-
+  string: 主题显示游戏的方式：List、3 或 5 张封面的 Coverflow、PSBBN Flow、Grid，或每页 14 张封面的 Grid (7x2)。在主页面长按 L3 切换。没有该视图的主题使用其默认视图。
 - comment: Theme & Artwork > Theme setting (multi-view themes) that picks how the theme draws the game pages.
   label: THEME_VIEW
   string: 主题视图
-
 - label: ERR_VMC_FRAGMENTS_CONTINUE
-  comment: Native BDM VMC refusal. Arguments are card name, fragment count and physical memory-card slot. Keep this 
-order.
-  string: "VMC %s 有 %d 个碎片。使用插槽 %d 的记忆卡继续吗？"
-
+  comment: Native BDM VMC refusal. Arguments are card name, fragment count and physical memory-card slot. Keep this order.
+  string: VMC %s 有 %d 个碎片。使用插槽 %d 的记忆卡继续吗？
 - label: VMC_DEFRAGMENT_HINT
   comment: Shown after cancelling a fragmented native BDM VMC launch. Never suggest deleting the only copy.
-  string: "把 VMC 备份到电脑，从设备上删除，再复制回去。如果仍有碎片，请腾出空间后重试。切勿删除唯一的副本。"
-
+  string: 把 VMC 备份到电脑，从设备上删除，再复制回去。如果仍有碎片，请腾出空间后重试。切勿删除唯一的副本。
 - comment: MMCE IGR boot card slot choice, after Off, 0 and 1. Both card slots.
   label: BOTH
   string: 两者
-
 - label: NET_READ_ONLY_VMC
-  comment: Game menu VMC entry on a UDPBD/UDPFS IMG server that does not keep what is written. The game then uses the 
-real memory card.
-  string: "此 UDPBD/UDPFS 服务器为只读，因此无法在其上使用 VMC。游戏会存档到真实的记忆卡。"
-
+  comment: Game menu VMC entry on a UDPBD/UDPFS IMG server that does not keep what is written. The game then uses the real memory card.
+  string: 此 UDPBD/UDPFS 服务器为只读，因此无法在其上使用 VMC。游戏会存档到真实的记忆卡。
 - comment: PS2 Games > In-game reset setting. The in-game menu, ported from RIPPS2 (by akilluminati47).
   label: IGR_MENU
   string: 游戏内菜单（测试版）
-
 - label: HINT_IGR_MENU
-  string: "IGR 组合键会暂停游戏并显示菜单：继续、金手指、退出游戏、关机。仅限实机 PS2 上的 OPL 
-核心游戏；无法绘制时，组合键照旧退出游戏。"
-
+  string: IGR 组合键会暂停游戏并显示菜单：继续、金手指、退出游戏、关机。仅限实机 PS2 上的 OPL 核心游戏；无法绘制时，组合键照旧退出游戏。
 - label: IGR_ALT_COMBO
   string: IGR 组合键
-
 - label: HINT_IGR_ALT_COMBO
-  string: "退出游戏的按键（OPL 核心游戏 + Neutrino RA）。按下以录制自己的组合：按住至少 3 个键 3 
-秒。使用自定义组合时，常用组合键留给游戏，只有 IGR 关机组合键（若已设置）或电源键能关机。"
-
+  string: 退出游戏的按键（OPL 核心游戏 + Neutrino RA）。按下以录制自己的组合：按住至少 3 个键 3 秒。使用自定义组合时，常用组合键留给游戏，只有 IGR 关机组合键（若已设置）或电源键能关机。
 - label: IGR_POWER_COMBO
   string: IGR 关机组合键
-
 - label: HINT_IGR_POWER_COMBO
-  string: "默认关闭。按下以录制在游戏中关闭主机的按键（OPL 核心游戏 + Neutrino RA）：按住至少 3 个键 3 秒。必须与 IGR 
-组合键不同。"
-
+  string: 默认关闭。按下以录制在游戏中关闭主机的按键（OPL 核心游戏 + Neutrino RA）：按住至少 3 个键 3 秒。必须与 IGR 组合键不同。
 - label: IGR_POWER_COMBO_RECORD
-  string: "按住关机组合的按键（至少 3 个）3 秒。单独按住三角键 5 秒可关闭它。单独按住圆圈键 5 秒取消。"
-
+  string: 按住关机组合的按键（至少 3 个）3 秒。单独按住三角键 5 秒可关闭它。单独按住圆圈键 5 秒取消。
 - label: IGR_COMBO_TAKEN
-  string: "IGR 组合键和 IGR 关机组合键必须使用不同的按键。未做任何更改。"
-
+  string: IGR 组合键和 IGR 关机组合键必须使用不同的按键。未做任何更改。
 - label: IGR_COMBO_RECORD
-  string: "按住 IGR 组合的按键（至少 3 个）3 秒。单独按住三角键 5 
-秒恢复常用组合（L1+L2+R1+R2+Start+Select）。单独按住圆圈键 5 秒取消。"
-
+  string: 按住 IGR 组合的按键（至少 3 个）3 秒。单独按住三角键 5 秒恢复常用组合（L1+L2+R1+R2+Start+Select）。单独按住圆圈键 5 秒取消。
 - label: IGR_COMBO_USE_DEFAULT
   string: 恢复常用组合
-
 - label: IGR_COMBO_TURN_OFF
   string: 关闭
-
-- comment: Coverflow Settings dialog. Grid Layout picks how many covers a Grid view page shows; the presets follow 
-RIPPS2's grid (by akilluminati47). "4 x 2" and the other sizes are not translated; "Large" reuses LARGE.
+- comment: Coverflow Settings dialog. Grid Layout picks how many covers a Grid view page shows; the presets follow RIPPS2's grid (by akilluminati47). "4 x 2" and the other sizes are not translated; "Large" reuses LARGE.
   label: GRID_LAYOUT
   string: 网格布局
-
 - label: HINT_GRID_LAYOUT
-  string: "网格视图每页的封面数：主题自带或预设。16:9 
-画面可容纳更多列，每个预设会显示其在当前画面上的形状。网格（7x2）保持自身形状。"
-
+  string: 网格视图每页的封面数：主题自带或预设。16:9 画面可容纳更多列，每个预设会显示其在当前画面上的形状。网格（7x2）保持自身形状。
 - comment: Grid Layout's smallest covers, shown as "6 x 3 Compact".
   label: GRID_COMPACT
   string: 紧凑
-
 - comment: Library > Lists setting. Its choices are LIBRARY_PAGES and ALL_GAMES_LIST.
   label: LIBRARY
   string: 游戏库
-
 - comment: Library choice. Every device keeps its own page (tab).
   label: LIBRARY_PAGES
   string: 分页
-
 - comment: Hint of Library.
   label: HINT_LIBRARY
-  string: "分页为每个设备提供独立标签。全部游戏列表把所有已启动设备的游戏（PS2、PS1 和应用）放在一页。"
-
-- comment: VMC Saves dialog button (RIPPS2), copies the picked save from the card into the folder as one .psu file. PSU 
-is a file format name, not translated.
+  string: 分页为每个设备提供独立标签。全部游戏列表把所有已启动设备的游戏（PS2、PS1 和应用）放在一页。
+- comment: VMC Saves dialog button (RIPPS2), copies the picked save from the card into the folder as one .psu file. PSU is a file format name, not translated.
   label: VMC_EXPORT_PSU
   string: 以 PSU 复制出
-
 - label: HINT_VMC_EXPORT_PSU
-  string: "将所选存档以单个 .psu 文件复制到文件夹，即 uLaunchELF、EMS 和 Apollo 使用的存档文件。记忆卡不变。"
-
+  string: 将所选存档以单个 .psu 文件复制到文件夹，即 uLaunchELF、EMS 和 Apollo 使用的存档文件。记忆卡不变。
 - label: VMC_SAVES_ERR_PSU
-  string: "此 .psu 文件不完整或不是 PS2 存档。"
-
+  string: 此 .psu 文件不完整或不是 PS2 存档。
 - comment: Main menu item and page title for the File Manager (after RIPPS2's Memory Files browser).
   label: FILE_MANAGER
   string: 文件管理器
-
 - comment: File Manager, the top of the drive list.
   label: FM_DRIVES
   string: 驱动器
-
 - comment: File Manager, the row that goes up one folder.
   label: FM_UP
-  string: "..（上一级文件夹）"
-
+  string: ..（上一级文件夹）
 - comment: File Manager, under the path. 1st %d the page shown, 2nd %d how many pages, 3rd %d the entries in this folder.
   label: FM_PAGE
-  string: "第 %d 页，共 %d 页，%d 项"
-
+  string: 第 %d 页，共 %d 页，%d 项
 - comment: File Manager, a folder with nothing in it.
   label: FM_EMPTY
   string: 此文件夹为空。
-
 - comment: File Manager. %s is the folder or drive that could not be read.
   label: FM_CANT_OPEN
-  string: "无法打开 %s。"
-
+  string: 无法打开 %s。
 - comment: File Manager, the clipboard line. %d is how many entries are on it, to copy.
   label: FM_CLIP_COPY
-  string: "剪贴板：%d 项待复制"
-
+  string: 剪贴板：%d 项待复制
 - comment: File Manager, the clipboard line. %d is how many entries are on it, to move.
   label: FM_CLIP_CUT
-  string: "剪贴板：%d 项待移动"
-
+  string: 剪贴板：%d 项待移动
 - comment: File Manager, after the clipboard line. %d is how many entries are marked.
   label: FM_MARKED
-  string: "已标记 %d 项"
-
+  string: 已标记 %d 项
 - comment: File Manager button.
   label: FM_PASTE
   string: 粘贴到此处
-
 - comment: File Manager button and keyboard title.
   label: FM_NEW_FOLDER
   string: 新建文件夹
-
 - comment: File Manager actions menu.
   label: FM_OPEN
   string: 打开
-
 - comment: File Manager actions menu.
   label: FM_COPY
   string: 复制
-
 - comment: File Manager actions menu.
   label: FM_CUT
   string: 剪切
-
 - comment: File Manager actions menu.
   label: FM_MARK
   string: 标记
-
 - comment: File Manager actions menu.
   label: FM_UNMARK
   string: 取消标记
-
 - comment: File Manager button.
   label: FM_PASTE_PSU
   string: 以 PSU 粘贴
-
 - comment: File Manager, Paste as PSU with no save folder on the clipboard.
   label: FM_NO_SAVES
   string: 剪贴板中没有存档文件夹（含 icon.sys 的文件夹）。
-
 - comment: File Manager actions menu, on a .psu file.
   label: FM_UNPACK_PSU
   string: 在此解开 PSU
-
 - comment: Hint of a File Manager row.
   label: HINT_FM_ROW
-  string: "叉键打开文件夹，或显示可对文件执行的操作。方块键标记。三角键显示可执行的操作。L1/R1 翻页，圆圈键返回上一级。"
-
+  string: 叉键打开文件夹，或显示可对文件执行的操作。方块键标记。三角键显示可执行的操作。L1/R1 翻页，圆圈键返回上一级。
 - comment: Hint of Paste here.
   label: HINT_FM_PASTE
-  string: 
-"将剪贴板内容复制或移动到此文件夹。已有的同名项不会被替换：会跳过并提示。粘贴到记忆卡的存档文件夹放在卡的根目录，.psu 
-会解开为其存档。"
-
+  string: 将剪贴板内容复制或移动到此文件夹。已有的同名项不会被替换：会跳过并提示。粘贴到记忆卡的存档文件夹放在卡的根目录，.psu 会解开为其存档。
 - comment: Hint of New folder.
   label: HINT_FM_NEW_FOLDER
   string: 在此新建一个文件夹，名称由你输入。
-
 - comment: Hint of Copy.
   label: HINT_FM_COPY
-  string: "将已标记的项（若无标记则为此项）放入剪贴板。粘贴到此处会复制它们。"
-
+  string: 将已标记的项（若无标记则为此项）放入剪贴板。粘贴到此处会复制它们。
 - comment: Hint of Cut.
   label: HINT_FM_CUT
-  string: "将已标记的项（若无标记则为此项）放入剪贴板。粘贴到此处会移动它们；每一项在新位置完整后才离开原位置。"
-
+  string: 将已标记的项（若无标记则为此项）放入剪贴板。粘贴到此处会移动它们；每一项在新位置完整后才离开原位置。
 - comment: Hint of Rename in the File Manager.
   label: HINT_FM_RENAME
   string: 用键盘为此项输入新名称。
-
 - comment: Hint of Delete in the File Manager.
   label: HINT_FM_DELETE
-  string: "删除已标记的项（若无标记则为此项），文件夹连同其中所有内容。会先询问。"
-
+  string: 删除已标记的项（若无标记则为此项），文件夹连同其中所有内容。会先询问。
 - comment: Hint of Paste as PSU.
   label: HINT_FM_PASTE_PSU
-  string: "为剪贴板中每个存档文件夹（含 icon.sys 的文件夹）在此生成一个 .psu 文件，即 uLaunchELF、EMS 和 Apollo 
-使用的存档文件。存档本身不变。"
-
+  string: 为剪贴板中每个存档文件夹（含 icon.sys 的文件夹）在此生成一个 .psu 文件，即 uLaunchELF、EMS 和 Apollo 使用的存档文件。存档本身不变。
 - comment: Hint of Unpack PSU here.
   label: HINT_FM_UNPACK_PSU
-  string: "将此 .psu 解开到此处的存档文件夹。在记忆卡上，存档放在游戏查找的卡根目录。"
-
+  string: 将此 .psu 解开到此处的存档文件夹。在记忆卡上，存档放在游戏查找的卡根目录。
 - comment: Hint of Open in the File Manager.
   label: HINT_FM_OPEN
   string: 打开此文件夹。
-
 - comment: Hint of Run in the File Manager.
   label: HINT_FM_RUN
   string: 像应用页面中的应用一样启动此 ELF。
-
 - comment: Hint of Mark and Unmark.
   label: HINT_FM_MARK
-  string: "标记此项，使复制、剪切和删除作用于所有已标记项。在行上按方块键效果相同。"
-
+  string: 标记此项，使复制、剪切和删除作用于所有已标记项。在行上按方块键效果相同。
 - comment: File Manager. %s is the name of the one entry to delete.
   label: FM_DELETE_CONFIRM
-  string: "删除 %s 吗？此操作无法撤销。"
-
+  string: 删除 %s 吗？此操作无法撤销。
 - comment: File Manager. %d is how many marked entries will be deleted.
   label: FM_DELETE_MARKED_CONFIRM
-  string: "删除已标记的 %d 项吗？此操作无法撤销。"
-
+  string: 删除已标记的 %d 项吗？此操作无法撤销。
 - comment: File Manager, while copying. %s is the file, %d the percent done.
   label: FM_WORKING
-  string: "正在复制 %s... %d%%"
-
+  string: 正在复制 %s... %d%%
 - comment: File Manager, while deleting. %s is the entry.
   label: FM_DELETING
-  string: "正在删除 %s..."
-
+  string: 正在删除 %s...
 - comment: File Manager, when one entry fails. 1st %s the entry's name, 2nd %s why (one of the FM_ERR strings).
   label: FM_FAILED
-  string: "%s：%s"
-
+  string: '%s：%s'
 - comment: File Manager, why something failed.
   label: FM_ERR_EXISTS
   string: 已有同名项。
-
 - comment: File Manager, why something failed.
   label: FM_ERR_INSIDE
   string: 文件夹不能放入自身。
-
 - comment: File Manager, why something failed.
   label: FM_ERR_NAME
   string: 此处不能使用该名称。
-
 - comment: File Manager, why something failed.
   label: FM_ERR_READ
   string: 无法读取。
-
 - comment: File Manager, why something failed.
   label: FM_ERR_WRITE
   string: 无法写入。驱动器已满或写保护？
-
 - comment: File Manager, why something failed.
   label: FM_ERR_DELETE
   string: 无法移除。
-
 - comment: File Manager, why something failed.
   label: FM_ERR_DEEP
   string: 文件夹层级过深。
-
 - comment: File Manager, why something failed.
   label: FM_ERR_MEMORY
   string: 内存不足。
-
 - comment: File Manager, a change asked for while Write Operations is off.
   label: FM_READ_ONLY
   string: 请在设置中开启写入操作以修改文件。
-
 - comment: File Manager, Run on an ELF on the internal HDD.
   label: FM_RUN_HDD
   string: 内置硬盘上的 ELF 从应用页面启动。
-
-- comment: Theme & Artwork > Background setting (KrahJohlito's alt= theme key). On shows the theme's alternate 
-background.
+- comment: Theme & Artwork > Background setting (KrahJohlito's alt= theme key). On shows the theme's alternate background.
   label: ALT_BACKGROUND
   string: 替代背景
-
 - label: HINT_ALT_BACKGROUND
-  string: "显示主题的替代背景（其 conf_theme.cfg 中的 alt=）代替默认背景。没有替代背景的主题不变。"
-
+  string: 显示主题的替代背景（其 conf_theme.cfg 中的 alt=）代替默认背景。没有替代背景的主题不变。
 - label: VMC_KIND_SERIES
-  string: "系列卡：此系列的游戏默认使用此名称，因此卡上的存档可在它们之间沿用。"
-
+  string: 系列卡：此系列的游戏默认使用此名称，因此卡上的存档可在它们之间沿用。
 - label: VMC_KIND_GAME
-  string: "游戏卡：以此游戏的 ID 命名。"
-
+  string: 游戏卡：以此游戏的 ID 命名。
 - label: VMC_KIND_GENERIC
-  string: "通用卡：所有设为同一通用卡的游戏共用。"
-
+  string: 通用卡：所有设为同一通用卡的游戏共用。
 - comment: SMB game set to Neutrino, but the Neutrino found has no SMB modules or bsd-smb.toml.
   label: NEUTRINO_SMB_UNSUPPORTED
   string: 此 Neutrino 不支持 SMB -- 使用 OPL 核心启动。
@@ -2537,58 +2310,49 @@ background.
 - comment: SMB game set to Neutrino, but a path, share, user or password is too long, or the addresses are unknown.
   label: NEUTRINO_SMB_LIMITS
   string: 这些 SMB 设置超出 Neutrino 的限制 -- 使用 OPL 核心启动。
-- comment: Rename, Delete or Hide was cancelled because the game list was refreshed while its dialog was open, so the 
-selected row may now be a different game.
+- comment: Rename, Delete or Hide was cancelled because the game list was refreshed while its dialog was open, so the selected row may now be a different game.
   label: MENU_ROW_CHANGED
   string: 打开期间游戏列表已变化，因此未执行任何操作。请重试。
 - comment: Theme & Artwork > Theme setting. How many seconds the start-up screen waits for the saved theme.
   label: BOOT_THEME_WAIT
   string: 启动时等待主题
 - label: HINT_BOOT_THEME_WAIT
-  string: "启动画面在主题所在驱动器启动时等待已保存主题的秒数。0 = 关闭：菜单立即打开，找到主题后立即显示。"
-- comment: Library > Lists setting (from RIPPS2 build 126). A PS1 game kept both as a POPSTARTER VCD and as an Ember 
-image.
+  string: 启动画面在主题所在驱动器启动时等待已保存主题的秒数。0 = 关闭：菜单立即打开，找到主题后立即显示。
+- comment: Library > Lists setting (from RIPPS2 build 126). A PS1 game kept both as a POPSTARTER VCD and as an Ember image.
   label: PS1_DUPLICATES
   string: PS1 重复项
 - label: HINT_PS1_DUPLICATES
-  string: "同时存在 POPSTARTER VCD 和 Ember 镜像的 PS1 游戏。两者：两行。Ember：仅 Ember。POPSTARTER：仅 
-VCD。忽略大小写和开头光盘 ID 后标题相同即为同一游戏。仅影响显示。"
+  string: 同时存在 POPSTARTER VCD 和 Ember 镜像的 PS1 游戏。两者：两行。Ember：仅 Ember。POPSTARTER：仅 VCD。忽略大小写和开头光盘 ID 后标题相同即为同一游戏。仅影响显示。
 - comment: PS1 Duplicates choice that keeps both rows.
   label: PS1_DUPLICATES_BOTH
   string: 两者
-- comment: Theme & Artwork > Theme setting (from RIPPS2 build 126). Whether a theme's game list pages show the Title and 
-Description from each game's CFG.
+- comment: Theme & Artwork > Theme setting (from RIPPS2 build 126). Whether a theme's game list pages show the Title and Description from each game's CFG.
   label: LIST_CFG_TEXT
   string: 列表标题和说明
 - label: HINT_LIST_CFG_TEXT
-  string: "主题在游戏列表旁显示的游戏 CFG 
-中的标题和说明。主题：按主题设置。开：即使主题关闭也显示。关：隐藏。信息页面始终显示。"
+  string: 主题在游戏列表旁显示的游戏 CFG 中的标题和说明。主题：按主题设置。开：即使主题关闭也显示。关：隐藏。信息页面始终显示。
 - comment: PS2 Games > Starting setting. How the device is spelled in the argv[0] an ELF app receives.
   label: APP_HANDOFF_PATH
   string: 传给应用的路径
 - label: HINT_APP_HANDOFF_PATH
-  string: "传统：BDM 应用收到 massN:/...；其他设备保持其常规启动路径。分类型：支持的 BDM 应用在识别出设备时收到 
-usbN:/...、ataN:/...、ilinkN:/... 或 mx4sioN:/...，否则为 massN:。只改变传给应用的路径；ELF 加载不变。单应用 
-cfg：HANDOFFPATH=LEGACY 或 TYPED。"
+  string: 传统：BDM 应用收到 massN:/...；其他设备保持其常规启动路径。分类型：支持的 BDM 应用在识别出设备时收到 usbN:/...、ataN:/...、ilinkN:/... 或 mx4sioN:/...，否则为 massN:。只改变传给应用的路径；ELF 加载不变。单应用 cfg：HANDOFFPATH=LEGACY 或 TYPED。
 - comment: App Handoff Path choice, today's spelling.
   label: APP_HANDOFF_LEGACY
   string: 传统（mass）
 - comment: App Handoff Path choice, the typed spelling.
   label: APP_HANDOFF_TYPED
-  string: "分类型（usb0:、ata0:）"
+  string: 分类型（usb0:、ata0:）
 - comment: Optional native OPL core console identity override, separate from Disc ID.
   label: CONSOLE_ILINK_ID
   string: 主机 i.LINK ID
 - label: HINT_CONSOLE_ILINK_ID
-  string: "仅原生 OPL 核心；Neutrino 忽略。按字节顺序输入 16 位十六进制数字。留空或全为零则使用本机 ID。不会改变 i.LINK 
-存储硬件。"
+  string: 仅原生 OPL 核心；Neutrino 忽略。按字节顺序输入 16 位十六进制数字。留空或全为零则使用本机 ID。不会改变 i.LINK 存储硬件。
 - label: INVALID_CONSOLE_ILINK_ID
-  string: "主机 i.LINK ID 必须为空或恰好 16 位十六进制数字（0-9、A-F）。设置未保存。"
+  string: 主机 i.LINK ID 必须为空或恰好 16 位十六进制数字（0-9、A-F）。设置未保存。
 - label: LAUNCH_CONSOLE_ILINK_ID_FALLBACK
-  string: "保存的主机 i.LINK ID 无效，已忽略。此游戏将使用实际主机 ID。"
+  string: 保存的主机 i.LINK ID 无效，已忽略。此游戏将使用实际主机 ID。
 - label: NETWORK_SMB2_FALLBACK
   string: '%d：SMB2 驱动未加载。下次启动前改用 SMBv1 浏览。'
-# Settings rows that showed hard-coded English. Appended to keep every positional language ID.
 - comment: Network page, the row that picks SMB, UDPFS, UDPBD or HTTP.
   label: NETCFG_PROTOCOL
   string: 协议
@@ -2600,30 +2364,29 @@ cfg：HANDOFFPATH=LEGACY 或 TYPED。"
   string: SMB 版本
 - label: BDM_DEVICES_START_MODE
   string: BDM 设备启动模式
-- comment: Devices > Start modes row indented under BDM Devices Start Mode. Keep the six leading spaces; they are the 
-indent.
+- comment: Devices > Start modes row indented under BDM Devices Start Mode. Keep the six leading spaces; they are the indent.
   label: SOURCE_BDM_HDD
-  string: "      内置硬盘（exFAT）"
+  string: '      内置硬盘（exFAT）'
 - comment: Devices > Start modes row indented under BDM Devices Start Mode. Keep the six leading spaces.
   label: SOURCE_USB
-  string: "      USB"
+  string: '      USB'
 - comment: Devices > Start modes row indented under BDM Devices Start Mode. Keep the six leading spaces.
   label: SOURCE_MX4SIO
-  string: "      MX4SIO"
+  string: '      MX4SIO'
 - comment: Devices > Start modes row indented under BDM Devices Start Mode. Keep the six leading spaces.
   label: SOURCE_PCCF
-  string: "      PC CARD CF（实验性）"
+  string: '      PC CARD CF（实验性）'
 - comment: Devices > Start modes row indented under BDM Devices Start Mode. Keep the six leading spaces.
   label: SOURCE_DVR
-  string: "      DESR DVR（实验性）"
+  string: '      DESR DVR（实验性）'
 - comment: Devices > Start modes row indented under BDM Devices Start Mode. Keep the six leading spaces.
   label: SOURCE_ILINK
-  string: "      iLink"
+  string: '      iLink'
 - label: NET_CONNECTIVITY
   string: 网络连接
 - comment: Devices > Start modes row indented under Network Connectivity. Keep the six leading spaces.
   label: SOURCE_NET_PROTOCOL
-  string: "      协议"
+  string: '      协议'
 - label: APPS_START_MODE
   string: 应用页面启动模式
 - label: FAV_START_MODE
@@ -2651,1136 +2414,772 @@ indent.
   string: 硬盘停转
 - comment: Devices > Drives row.
   label: ADV_BDM_CACHE
-  string: "      USB, MX4SIO, iLink, UDPBD"
+  string: '      USB, MX4SIO, iLink, UDPBD'
 - comment: Devices > Drives row.
   label: ADV_HDD_CACHE
-  string: "      内置硬盘 (APA)"
+  string: '      内置硬盘 (APA)'
 - comment: Devices > Drives row.
   label: ADV_SMB_CACHE
-  string: "      网络 (SMB/NFS)"
-- comment: Theme setting under Ambient Effects. How a List shows its selected row; all three on is the original look. One 
-always stays on.
+  string: '      网络 (SMB/NFS)'
+- comment: Theme setting under Ambient Effects. How a List shows its selected row; all three on is the original look. One always stays on.
   label: SEL_COLORED
-  string: "选中：着色"
+  string: 选中：着色
 - label: HINT_SEL_COLORED
-  string: "用选中颜色绘制选中行。关闭时与其他行颜色相同。"
+  string: 用选中颜色绘制选中行。关闭时与其他行颜色相同。
 - label: SEL_CURSOR
-  string: "选中：光标"
+  string: 选中：光标
 - label: HINT_SEL_CURSOR
-  string: "在选中行左边缘绘制小竖条。为行加下划线的主题没有光标。"
+  string: 在选中行左边缘绘制小竖条。为行加下划线的主题没有光标。
 - label: SEL_HIGHLIGHT
-  string: "选中：高亮"
+  string: 选中：高亮
 - label: HINT_SEL_HIGHLIGHT
-  string: "在选中行后面绘制横条，或在使用下划线的主题中绘制其下方的线。"
+  string: 在选中行后面绘制横条，或在使用下划线的主题中绘制其下方的线。
 - comment: Display > Text setting (Berion's request). Off hides the button legend of every theme.
   label: SHOW_LEGEND
   string: 显示按键说明
 - label: HINT_SHOW_LEGEND
-  string: "在菜单和信息页面底部显示按键说明。关闭后所有主题都隐藏；按键仍然有效。"
+  string: 在菜单和信息页面底部显示按键说明。关闭后所有主题都隐藏；按键仍然有效。
 - comment: Theme & Artwork > Background setting (Berion's request). On draws wallpaper.png from the settings folder.
   label: WALLPAPER
   string: 用户壁纸
 - label: HINT_WALLPAPER
-  string: "在任何主题中，于菜单页面后方绘制设置文件夹中的 wallpaper.png。最大 512x512，8 位（256 色）调色板。"
+  string: 在任何主题中，于菜单页面后方绘制设置文件夹中的 wallpaper.png。最大 512x512，8 位（256 色）调色板。
 - comment: Theme setting under User Wallpaper. Procedural background and launch animation.
   label: AMBIENT_EFFECTS
   string: 环境效果
 - label: HINT_AMBIENT_EFFECTS
-  string: "显示无缝的水晶光影场景，启动时还有短暂的汇聚效果。关闭则保留静态背景和原来的启动淡出。"
+  string: 显示无缝的水晶光影场景，启动时还有短暂的汇聚效果。关闭则保留静态背景和原来的启动淡出。
 - comment: Toast when User Wallpaper is on and the file is not there.
   label: WALLPAPER_MISSING
-  string: "用户壁纸：设置文件夹中没有 wallpaper.png。显示主题背景。"
+  string: 用户壁纸：设置文件夹中没有 wallpaper.png。显示主题背景。
 - comment: Toast when wallpaper.png is too large or not an 8-bit palette picture.
   label: WALLPAPER_REJECTED
-  string: "用户壁纸：wallpaper.png 最大 512x512，须为 8 位（256 色）调色板。显示主题背景。"
+  string: 用户壁纸：wallpaper.png 最大 512x512，须为 8 位（256 色）调色板。显示主题背景。
 - comment: Devices > Start modes row indented under MMCE Start Mode. Keep the six leading spaces.
   label: SOURCE_MMCE_SETTINGS
-  string: "      MMCE 设置"
+  string: '      MMCE 设置'
 - comment: Shown before a PS1 game over SMB starts while SMB2 is in use. POPSTARTER only speaks SMBv1.
   label: POPSTARTER_SMB_V1
-  string: "POPSTARTER 对此游戏使用 SMBv1 连接。POPSTARTER 网络设置中的服务器必须接受 SMBv1。"
+  string: POPSTARTER 对此游戏使用 SMBv1 连接。POPSTARTER 网络设置中的服务器必须接受 SMBv1。
 - comment: Settings > General. Where the main menu's Exit goes (issue 370).
   label: EXIT_MENU
   string: 退出到
 - label: HINT_EXIT_MENU
-  string: "PS2 
-浏览器：打开浏览器，在允许时保留记忆卡的菜单程序（FMCB、OSDMenu）。OSDSYS（跳过更新）：不经记忆卡菜单程序的主机菜单。OSDSYS（带更新）：主机自身的退出。BOOT 
-选项：从 mc0:/BOOT 运行指定 ELF，必要时再从 mc1:/BOOT。"
-- comment: Exit To choice. The console's own exit (OSDSYS with the memory card system update, e.g. FMCB), as before the 
-setting existed.
+  string: PS2 浏览器：打开浏览器，在允许时保留记忆卡的菜单程序（FMCB、OSDMenu）。OSDSYS（跳过更新）：不经记忆卡菜单程序的主机菜单。OSDSYS（带更新）：主机自身的退出。BOOT 选项：从 mc0:/BOOT 运行指定 ELF，必要时再从 mc1:/BOOT。
+- comment: Exit To choice. The console's own exit (OSDSYS with the memory card system update, e.g. FMCB), as before the setting existed.
   label: EXIT_MENU_CONSOLE
   string: 主机系统菜单（含记忆卡更新）
-
-- comment: Exit To choice. OSDSYS asked for the Browser, keeping the memory card system update when it passes the request 
-on.
+- comment: Exit To choice. OSDSYS asked for the Browser, keeping the memory card system update when it passes the request on.
   label: EXIT_MENU_BROWSER
   string: PS2 浏览器
-
 - comment: Exit To choice. OSDSYS (the console menu) without the memory card system update.
   label: EXIT_MENU_OSDSYS_SKIPMC
   string: 主机系统菜单（跳过记忆卡更新）
-
-- comment: Main menu Exit prompt (issue 370). Replaces CONFIRMATION_EXIT, whose "Browser" was wrong when Exit To is 
-OSDSYS.
+- comment: Main menu Exit prompt (issue 370). Replaces CONFIRMATION_EXIT, whose "Browser" was wrong when Exit To is OSDSYS.
   label: CONFIRMATION_EXIT_APP
   string: 确定退出 RiptOPL？
-
 - comment: Main menu entry. Asks this build's own GitHub release channel for a newer build.
   label: UPDATE_CHECK
   string: 检查更新
-
 - comment: Shown while Check for Updates asks GitHub.
   label: UPDATE_CHECKING
   string: 正在检查更新...
-
 - comment: Check for Updates found nothing newer. %d is this build's number.
   label: UPDATE_NEWEST
   string: 当前已是最新版本（%d）。
-
 - comment: Added after the newest-build line, offers to download this channel's build again.
   label: UPDATE_AGAIN
   string: 仍要重新下载此版本吗？
-
 - comment: Check for Updates offer. 1st %d the release's build number, 2nd %d this build's.
   label: UPDATE_AVAILABLE
   string: 发现新版本 %d（当前版本：%d）。是否下载并安装？
-
 - comment: Shown while the update downloads. %d is the KB received so far.
   label: UPDATE_DOWNLOADING
   string: 正在下载更新... 已接收 %d KB
-
 - comment: The update is installed. %d is the new build's number.
   label: UPDATE_DONE
   string: 已更新至版本 %d。下次启动 RiptOPL 时生效。
-
 - comment: The current ELF's path or packed/unpacked format cannot be resolved safely for updating.
   label: UPDATE_ERR_PLACE
   string: 无法安全确定当前 ELF 文件的位置。请从记忆卡、MMCE、USB/exFAT 或完整的 APA 分区路径启动。
-
 - comment: The running build's version has no build number (a local or tagged build), so it cannot be compared.
   label: UPDATE_ERR_UNVERSIONED
   string: 当前版本没有可用于比较的构建编号。请直接从 GitHub 下载正式版本。
-
 - comment: The network protocol is UDPBD or UDPFS, which owns the network adapter.
   label: UPDATE_ERR_NETBUSY
   string: 网络适配器正被 UDPBD 或 UDPFS 占用。请将网络协议改为 SMB、HTTP 或 Off，重启 RiptOPL 后重试。
-
 - comment: No link or no IP address.
   label: UPDATE_ERR_NETWORK
   string: 网络不可用。请检查网线连接和网络设置。
-
 - comment: Secure connections need the console's date and time.
   label: UPDATE_ERR_CLOCK
   string: 请在主菜单的“日期和时间”中设置主机时钟。建立安全连接需要正确的时间。
-
 - comment: The GitHub HTTPS connection failed. %d is the error code.
   label: UPDATE_ERR_GITHUB
   string: GitHub 安全连接失败（错误代码 %d）。
-
 - comment: Writing the downloaded ELF failed.
   label: UPDATE_ERR_WRITE
   string: 无法写入更新文件。请检查存储设备是否已满。RiptOPL 未作任何更改。
-
 - comment: The download did not match the release's checksum.
   label: UPDATE_ERR_VERIFY
   string: 下载文件的校验和与发布版本不匹配。RiptOPL 未作任何更改。
-
 - comment: The new ELF could not be written over the old one. The numbers are the step and the error code.
   label: UPDATE_ERR_SWAP
   string: 无法替换 ELF 文件。如果 RiptOPL 无法启动，请重新将其复制到存储设备。
-
-- comment: The swap failed and the old ELF could not be put back. %s is the ELF's name; the old one is that name plus 
-.BAK.
+- comment: The swap failed and the old ELF could not be put back. %s is the ELF's name; the old one is that name plus .BAK.
   label: UPDATE_ERR_RESTORE
   string: 无法替换 ELF 文件，也无法恢复原文件。旧文件已保存在同目录下的 %s.BAK 中。请使用文件管理器将其改回原名。
-
-- comment: "Main menu entry and dialog title. Sets the console's own clock (Launchstation issue 346 request)."
+- comment: Main menu entry and dialog title. Sets the console's own clock (Launchstation issue 346 request).
   label: DATE_TIME
   string: 日期和时间
-
 - label: HINT_DATE_TIME
-  string: "设置主机时钟，显示时区遵循主机系统设置中的时区。"
-
+  string: 设置主机时钟，显示时区遵循主机系统设置中的时区。
 - comment: Date and Time dialog row (year - month - day).
   label: DATE
   string: 日期
-
-- comment: "Date and Time dialog row (hour, minute; 24-hour)."
+- comment: Date and Time dialog row (hour, minute; 24-hour).
   label: TIME
   string: 时间
-
 - label: DATE_TIME_ERROR
   string: 时钟设置失败。请检查日期后重试。
-
 - comment: Date and Time page button that reads the time from a web server.
   label: DATE_TIME_SYNC
   string: 从互联网同步
-
 - label: HINT_DATE_TIME_SYNC
-  string: "从互联网同步主机时钟。时间显示遵循所选的时区。"
-
+  string: 从互联网同步主机时钟。时间显示遵循所选的时区。
 - label: DATE_TIME_SYNCING
   string: 正在从互联网获取时间...
-
 - label: DATE_TIME_SYNCED
   string: 已成功从互联网同步时间。
-
 - label: DATE_TIME_SYNC_ERROR
   string: 无法连接到时间服务器。请检查网线连接和网络设置后重试。
-
 - comment: Network page header above the server address rows while Network Protocol is NFS.
   label: CAT_NFS_SERVER
   string: '- NFS 服务器 -'
-
 - comment: Network page, NFS. The export on the server, e.g. /srv/ps2.
   label: NFS_EXPORT
   string: NFS 共享目录
-
 - label: HINT_NFS_EXPORT
-  string: "NFS 服务器上的共享目录，例如 /srv/ps2，或使用 / 共享整个服务器。RiptOPL 使用 NFS 4.0 协议，端口为 2049。"
-
+  string: NFS 服务器上的共享目录，例如 /srv/ps2，或使用 / 共享整个服务器。RiptOPL 使用 NFS 4.0 协议，端口为 2049。
 - comment: Network page, NFS. Off by default.
   label: NFS_WRITES
   string: NFS 写入
-
 - label: HINT_NFS_WRITES
-  string: "关闭：RiptOPL 只能读取 NFS 
-共享目录（具体取决于服务器权限），游戏设置保存在本地，不使用网络虚拟记忆卡。开启：在服务器允许的情况下，可以重命名、删除文件，以及在共享目录中保存游戏和虚拟记忆卡数据。"
-
-- comment: "NFS connect errors. Keep the leading '%d: '."
+  string: 关闭：RiptOPL 只能读取 NFS 共享目录（具体取决于服务器权限），游戏设置保存在本地，不使用网络虚拟记忆卡。开启：在服务器允许的情况下，可以重命名、删除文件，以及在共享目录中保存游戏和虚拟记忆卡数据。
+- comment: 'NFS connect errors. Keep the leading ''%d: ''.'
   label: NFS_ERROR_CONN
   string: '%d: 无法连接到 NFS 服务器。服务器必须支持 NFS 4.0，端口为 2049。'
-
 - label: NFS_ERROR_ACCESS
   string: '%d: NFS 服务器拒绝了此 PS2 的访问请求。'
-
 - label: NFS_ERROR_EXPORT
   string: '%d: 无法打开 NFS 共享目录。请检查 NFS 共享目录路径和服务器地址。'
-
 - comment: NFS game set to Neutrino, but the Neutrino found has no NFS modules or bsd-nfs.toml.
   label: NFS_NEUTRINO_UNSUPPORTED
   string: 当前 Neutrino 不支持 NFS，将改用 OPL 核心启动游戏。
-
 - comment: NFS game set to Neutrino, but it has a VMC on the export, which Neutrino cannot write.
   label: NEUTRINO_NFS_VMC
   string: Neutrino 无法写入 NFS 共享目录中的虚拟记忆卡，将改用 OPL 核心启动游戏。
-
-- comment: NFS game set to Neutrino, but a path or NFS Export is too long or holds a quote or backslash, or the addresses 
-are unknown.
+- comment: NFS game set to Neutrino, but a path or NFS Export is too long or holds a quote or backslash, or the addresses are unknown.
   label: NFS_LIMITS
   string: NFS 设置超出 Neutrino 的支持范围，将改用 OPL 核心启动游戏。
-
 - comment: Game menu VMC entry for an NFS game while NFS Writes is Off. The game then uses the real memory card.
   label: NFS_READ_ONLY_VMC
-  string: "NFS 写入已关闭，无法使用共享目录中的虚拟记忆卡。游戏将使用实体记忆卡保存数据。"
-
-- comment: A POPSTARTER (.VCD) title reached over NFS. POPSTARTER resets the IOP and reaches only SMB; Ember games launch 
-over NFS.
+  string: NFS 写入已关闭，无法使用共享目录中的虚拟记忆卡。游戏将使用实体记忆卡保存数据。
+- comment: A POPSTARTER (.VCD) title reached over NFS. POPSTARTER resets the IOP and reaches only SMB; Ember games launch over NFS.
   label: NFS_NO_PS1
   string: POPSTARTER 无法通过 NFS 启动游戏。请使用 Ember 或 SMB 启动此游戏。
-
-- comment: Ember launch from an NFS export while NFS Writes is Off. Ember keeps its memory cards in the game folder, 
-which it cannot write then.
+- comment: Ember launch from an NFS export while NFS Writes is Off. Ember keeps its memory cards in the game folder, which it cannot write then.
   label: NFS_EMBER_NO_SAVES
   string: NFS 写入已关闭，Ember 无法在此游戏目录中保存虚拟记忆卡数据。
-
 - comment: Exit To choice. Run BOOT2.ELF from mc0:/BOOT, falling back to mc1:/BOOT.
   label: EXIT_MENU_BOOT2
   string: mc?:/BOOT/BOOT2.ELF
-
 - comment: Exit To choice. Run BOOT.ELF from mc0:/BOOT, falling back to mc1:/BOOT.
   label: EXIT_MENU_BOOT
   string: mc?:/BOOT/BOOT.ELF
-
-- comment: POPStarter uses the first present MMCE. This message is shown when a Slot 2 VCD is selected with Slot 1 
-connected.
+- comment: POPStarter uses the first present MMCE. This message is shown when a Slot 2 VCD is selected with Slot 1 connected.
   label: POPSTARTER_MMCE_TWO_CARDS
-  string: "检测到记忆卡插槽 1 中的 MMCE。POPStarter 会优先使用插槽 1。若要从插槽 2 启动此游戏，请先拔出插槽 1 
-中的记忆卡。"
-
+  string: 检测到记忆卡插槽 1 中的 MMCE。POPStarter 会优先使用插槽 1。若要从插槽 2 启动此游戏，请先拔出插槽 1 中的记忆卡。
 - comment: L3 button hint. Tap to change the library filter or hold to change the theme view.
   label: L3_VIEW_FILTER
   string: 视图/筛选
-
 - comment: Brief toast after tapping L3 when another theme view is available.
   label: L3_HOLD_FOR_THEME
   string: 长按切换主题视图
-
 - comment: Brief toast after holding L3 to switch styles when the current page has another library filter.
   label: L3_TAP_FOR_FILTER
   string: 轻按切换筛选
-
 - comment: Offer to open the clock setting when Check for Updates detects an unset clock.
   label: UPDATE_OPEN_CLOCK
   string: 检查更新需要设置 PS2 时钟。现在打开“日期和时间”设置吗？
-
 - comment: GitHub DNS or TCP connection failed. %d is the error code.
   label: UPDATE_ERR_CONNECT
   string: 无法连接到 GitHub（错误代码 %d）。请检查网络 DNS 和互联网连接。
-
 - comment: GitHub certificate verification failed. %d is the error code.
   label: UPDATE_ERR_CERTIFICATE
   string: 无法验证 GitHub 证书（错误代码 %d）。请检查主菜单中的“日期和时间”设置。
-
 - comment: The GitHub response or release manifest was invalid. %d is the error code.
   label: UPDATE_ERR_RESPONSE
   string: GitHub 返回的更新响应无效（错误代码 %d）。
-
 - comment: The GitHub connection or download timed out. %d is the error code.
   label: UPDATE_ERR_TIMEOUT
   string: GitHub 更新请求超时（错误代码 %d）。
-
 - label: THEME_SETTINGS
   string: 主题设置
-
 - label: LAYOUT_SETTINGS
   string: 布局设置
-
 - label: HINT_LAYOUT_SETTINGS
-  string: "调整封面流的大小、动画和暗化效果，或选择网格布局。"
-
+  string: 调整封面流的大小、动画和暗化效果，或选择网格布局。
 - label: UPDATE_RELAUNCH
   string: 现在启动新版本吗？
-
 - label: UPDATE_RELAUNCH_FAILED
   string: 更新已安装。请从启动器重新打开 RiptOPL。
-
 - label: UPDATE_ERR_METADATA
-  string: 'ELF 已安装，但 version.txt 写入失败（错误代码 %d）。请重新检查更新，以便仅重试此文件。'
-
+  string: ELF 已安装，但 version.txt 写入失败（错误代码 %d）。请重新检查更新，以便仅重试此文件。
 - label: UPDATE_METADATA_RETRY
   string: 正在写入 version.txt...
-
 - label: PROJECT_HOME
-  string: '项目主页：'
-
+  string: 项目主页：
 - comment: Date and Time dialog. The row that picks the time zone the date and time are shown in.
   label: TIME_ZONE
   string: 时区
-
 - label: HINT_TIME_ZONE
-  string: "主机默认遵循系统设置中的时区和夏令时。也可以选择其他时区来显示时间。"
-
+  string: 主机默认遵循系统设置中的时区和夏令时。也可以选择其他时区来显示时间。
 - comment: Date and Time dialog, first Time Zone choice. Followed by the console's own zone, e.g. Console (UTC-05:00).
   label: TIME_ZONE_CONSOLE
   string: 主机时区
-
 - label: SUMMER_TIME
   string: 夏令时
-
 - label: HINT_SUMMER_TIME
   string: 在所选时区的时间上增加一小时。
-
-- comment: RA builds, a game's own settings (Modes page). Launches this one game without RetroAchievements while 
-RetroAchievements stays on for the rest.
+- comment: RA builds, a game's own settings (Modes page). Launches this one game without RetroAchievements while RetroAchievements stays on for the rest.
   label: RA_GAME_OFF
   string: 此游戏关闭 RetroAchievements
-
 - label: HINT_RA_GAME_OFF
   string: 仅对此游戏关闭 RetroAchievements。该游戏启动时的效果与全局关闭 RetroAchievements 相同，其他游戏不受影响。
-
-- comment: Advanced page heading. The device rows below it (Internal HDD (exFAT), USB, MMCE and the rest) each turn it on 
-for that device.
+- comment: Advanced page heading. The device rows below it (Internal HDD (exFAT), USB, MMCE and the rest) each turn it on for that device.
   label: CACHE_GAME_LIST
   string: 缓存游戏列表
-
 - label: HINT_GAMELISTCACHE
-  string: "开启：设备启动时直接显示上次保存的游戏列表，加快加载速度。在电脑上添加或删除游戏后，请在游戏列表中按 SELECT 
-重新读取设备。关闭（默认）：每次启动时重新读取设备。开启文件夹浏览时不使用此功能，网络设备除外。"
-
+  string: 开启：设备启动时直接显示上次保存的游戏列表，加快加载速度。在电脑上添加或删除游戏后，请在游戏列表中按 SELECT 重新读取设备。关闭（默认）：每次启动时重新读取设备。开启文件夹浏览时不使用此功能，网络设备除外。
 - comment: Advanced page row indented under Cache Game List. Keep the six leading spaces.
   label: GLC_UDPBD
-  string: "      UDPBD"
-
+  string: '      UDPBD'
 - comment: Advanced page row indented under Cache Game List. Keep the six leading spaces.
   label: GLC_MMCE
-  string: "      MMCE"
-
-- comment: "Advanced page row indented under Cache Game List, the SMB or NFS game share. Keep the six leading spaces."
+  string: '      MMCE'
+- comment: Advanced page row indented under Cache Game List, the SMB or NFS game share. Keep the six leading spaces.
   label: GLC_NETWORK
-  string: "      网络（SMB/NFS）"
-
+  string: '      网络（SMB/NFS）'
 - comment: Advanced page row indented under Cache Game List. Keep the six leading spaces.
   label: GLC_UDPFS
-  string: "      UDPFS"
-
+  string: '      UDPFS'
 - comment: Theme & Artwork > Artwork row. Its choices are Mixed, PS2, PS1 and APP (not translated).
   label: COVER_SHAPE
   string: 封面形状
-
 - label: HINT_COVER_SHAPE
-  string: "混合：每张封面按自身比例显示。PS2、PS1 或 APP：所有封面统一使用对应的显示框，图片会裁剪以适应框体。例如，PS2 
-模式下 PS1 封面左侧的标志栏会被裁掉；PS1 模式下 PS2 封面顶部的标志栏会被裁掉。"
-
+  string: 混合：每张封面按自身比例显示。PS2、PS1 或 APP：所有封面统一使用对应的显示框，图片会裁剪以适应框体。例如，PS2 模式下 PS1 封面左侧的标志栏会被裁掉；PS1 模式下 PS2 封面顶部的标志栏会被裁掉。
 - comment: Theme & Artwork > Artwork row. Its choices are Normal, PSBBN and Crop (not translated).
   label: COVER_ART_SOURCE
   string: 封面来源
-
 - label: HINT_COVER_ART_SOURCE
-  string: "Normal：使用 ART/<游戏 ID>_COV。PSBBN：使用 LUNA 相同的方形 PSBBN Art Database 图片，路径为 ART/PSBBN/<游戏 
-ID>.png；如果没有对应图片，则使用 Normal 封面。Crop：裁掉所有 Normal 封面上的标志栏，并将图片铺满 PS2 盒子的显示区域。"
-
+  string: Normal：使用 ART/<游戏 ID>_COV。PSBBN：使用 LUNA 相同的方形 PSBBN Art Database 图片，路径为 ART/PSBBN/<游戏 ID>.png；如果没有对应图片，则使用 Normal 封面。Crop：裁掉所有 Normal 封面上的标志栏，并将图片铺满 PS2 盒子的显示区域。
 - comment: Theme & Artwork > Artwork row. Its choices are App Device, USB, HDD, SMB, UDPFS and MMCE (not translated).
   label: APPS_ART_SOURCE
   string: 应用封面来源
-
 - label: HINT_APPS_ART_SOURCE
-  string: "指定 APPS 图片的读取位置。App Device：从每个应用所在的设备读取图片。选择其他设备时，所有应用图片都从该设备的 
-ART 文件夹读取；如果该设备的启动模式为 Manual，则首次需要图片时会自动启动该设备。若设备状态为 
-Off，则不会启动该设备，而是使用应用自身所在的设备。"
-
+  string: 指定 APPS 图片的读取位置。App Device：从每个应用所在的设备读取图片。选择其他设备时，所有应用图片都从该设备的 ART 文件夹读取；如果该设备的启动模式为 Manual，则首次需要图片时会自动启动该设备。若设备状态为 Off，则不会启动该设备，而是使用应用自身所在的设备。
 - comment: xeRAbora 2.3.0 network gamepad switch on the RetroAchievements page.
   label: RA_NETPAD
-  string: "RA 网络手柄（实验性）"
-
+  string: RA 网络手柄（实验性）
 - label: HINT_RA_NETPAD
-  string: "使用 xeRAbora PAD 选项卡中的按键：在此菜单中可用；在支持追踪的游戏中，等待 30 秒后可用于手柄 1。"
-
+  string: 使用 xeRAbora PAD 选项卡中的按键：在此菜单中可用；在支持追踪的游戏中，等待 30 秒后可用于手柄 1。
 - comment: Pad emulator mode that takes the pad from the xeRAbora PAD tab.
   label: NETPAD_MODE
-  string: "网络手柄（xeRAbora）"
-
+  string: 网络手柄（xeRAbora）
 - comment: During an update install. The two numbers are the KB written and the total KB.
   label: UPDATE_INSTALLING
   string: 正在安装...（%d / %d KB）
-
 - label: UPDATE_FINISHING_ELF
   string: 正在完成 ELF 文件写入...
-
 - label: UPDATE_STALLED_RESTART
   string: 更新下载超时，尚未开始安装。如果主机仍无响应，请重启 RiptOPL。
-
 - comment: Date and Time, Set from Internet. The PS2 has an address, but no time server name could be looked up.
   label: DATE_TIME_SYNC_DNS
-  string: PS2 
-已获取网络地址，但无法解析时间服务器的域名。请确保网络能够访问互联网，例如通过网线连接路由器，或连接到共享网络的电脑。如果使用静态 
-IP，请检查“设置 > 网络”中的网关和 DNS。
-
-- comment: PS1 game on a FAT32/exFAT drive, started with POPSTARTER. Its name has a letter POPSTARTER's own driver cannot 
-read.
+  string: PS2 已获取网络地址，但无法解析时间服务器的域名。请确保网络能够访问互联网，例如通过网线连接路由器，或连接到共享网络的电脑。如果使用静态 IP，请检查“设置 > 网络”中的网关和 DNS。
+- comment: PS1 game on a FAT32/exFAT drive, started with POPSTARTER. Its name has a letter POPSTARTER's own driver cannot read.
   label: VCD_NAME_NOT_READABLE
   string: POPSTARTER 无法识别游戏名称中的某些字符。请重命名游戏。
-
 - comment: 'Settings: the categories on the left. Keep each name short, it shares a narrow column with an icon.'
   label: SETNAV_DEVICES
   string: 设备
-
 - label: SETNAV_THEME_ART
   string: 主题与封面
-
 - label: SETNAV_PS2_GAMES
   string: PS2 游戏
-
 - label: SETNAV_PS1_GAMES
   string: PS1 游戏
-
 - label: SETNAV_SOUND
   string: 音效
-
 - label: SETNAV_SYSTEM
   string: 系统
-
 - comment: 'Settings: one line about the highlighted category, shown under its rows.'
   label: SETNAV_ABOUT_LIBRARY
   string: 游戏列表的显示方式、显示内容、启动行为及列表缓存设置。
-
 - label: SETNAV_ABOUT_DEVICES
   string: 设置 RiptOPL 启动哪些存储设备、记忆卡和页面，选择启动时打开的页面，以及游戏文件的搜索位置。
-
 - label: SETNAV_ABOUT_NETWORK
   string: 设置 PS2 的网络地址，以及网络游戏所在的服务器。
-
 - label: SETNAV_ABOUT_DISPLAY
   string: 设置视频模式、屏幕位置和文字大小。
-
 - label: SETNAV_ABOUT_THEME
   string: 设置主题、封面图片和背景。
-
 - label: SETNAV_ABOUT_PS2
   string: 设置 PS2 游戏的启动方式和游戏内重置功能。
-
 - label: SETNAV_ABOUT_PS1
   string: 设置 POPSTARTER 和 Ember 两种 PS1 游戏启动方式。
-
 - label: SETNAV_ABOUT_CONTROLLER
   string: 设置菜单按键、震动及游戏手柄选项。
-
 - label: SETNAV_ABOUT_SOUND
   string: 设置菜单音效、背景音乐及音量。
-
 - label: SETNAV_ABOUT_SYSTEM
   string: 设置语言、退出目标、家长锁及设置文件的保存位置。
-
 - comment: 'Settings: the tabs inside a category (L1 and R1 switch them). One or two words.'
   label: SETNAV_LISTS
   string: 列表
-
 - label: SETNAV_STARTUP
   string: 启动
-
 - label: SETNAV_SPEED
   string: 列表缓存
-
 - label: SETNAV_START_MODES
   string: 启动模式
-
 - label: SETNAV_FOLDERS
   string: 文件夹
-
 - label: SETNAV_CONNECTION
   string: 连接
-
 - label: SETNAV_THIS_CONSOLE
   string: 本机
-
 - label: SETNAV_SERVER
   string: 服务器
-
 - label: SETNAV_SCREEN
   string: 屏幕
-
 - label: SETNAV_TEXT
   string: 文字
-
 - label: SETNAV_ARTWORK
   string: 封面
-
 - label: SETNAV_BACKGROUND
   string: 背景
-
 - label: SETNAV_STARTING
   string: 启动方式
-
 - label: SETNAV_IGR
   string: 游戏内重置
-
 - label: SETNAV_DRIVERS
   string: 驱动
-
 - label: SETNAV_GENERAL
   string: 常规
-
 - comment: 'Settings: shown at the top right while something is changed and not saved; a count may follow it.'
   label: SETNAV_UNSAVED
   string: 尚未保存的更改
-
 - comment: 'Settings: button hint, the confirm button changes the highlighted row.'
   label: SETNAV_CHANGE
   string: 更改
-
 - comment: 'Settings: button hint, the back button returns to the list of categories.'
   label: SETNAV_CATEGORIES
   string: 返回分类
-
 - comment: 'Settings: a tab none of whose rows apply right now.'
   label: SETNAV_NOTHING_HERE
   string: 当前选项下没有可设置的内容。
-
-- comment: 'Settings: row indented under Remember Game List, the APA-formatted internal HDD. Keep the six leading 
-spaces.'
+- comment: 'Settings: row indented under Remember Game List, the APA-formatted internal HDD. Keep the six leading spaces.'
   label: GLC_HDD_APA
-  string: "      内置硬盘（APA）"
-
+  string: '      内置硬盘（APA）'
 - comment: 'Settings: heading over the three buffer-size rows (one per kind of device).'
   label: GAME_READ_BUFFER
   string: 游戏读取缓冲区
-
-- comment: Check for Updates, after the new ELF is installed. Yes downloads the release's language files and writes them 
-over the ones RiptOPL found.
+- comment: Check for Updates, after the new ELF is installed. Yes downloads the release's language files and writes them over the ones RiptOPL found.
   label: UPDATE_LANGUAGES_ASK
   string: 是否同时更新语言文件，使其与当前版本保持一致？
-
-- comment: Check for Updates. The language files could not be downloaded or did not match the release's checksum. The new 
-ELF is still installed.
+- comment: Check for Updates. The language files could not be downloaded or did not match the release's checksum. The new ELF is still installed.
   label: UPDATE_LANGUAGES_FAILED
   string: 无法下载语言文件。原有文件未作更改。
-
-- comment: Check for Updates. 1st %d the language files written, 2nd %d the language files the release had for this 
-device.
+- comment: Check for Updates. 1st %d the language files written, 2nd %d the language files the release had for this device.
   label: UPDATE_LANGUAGES_PARTIAL
   string: 已更新 %d 个语言文件，共有 %d 个。其余文件无法写入。
-
 - comment: SMB game set to Neutrino, but the SMB port is not 445, the only one Neutrino uses. Neutrino still starts.
   label: NEUTRINO_SMB_PORT_WARN
   string: Neutrino 仅支持通过 445 端口连接 SMB。仍将启动 Neutrino；如果无法连接共享目录，请将此游戏的启动核心改为 OPL。
-
-- comment: Network (SMB or NFS) game set to Neutrino with a VMC on the share, which this Neutrino cannot write (NFS, an 
-older Neutrino on SMB, or a read-only share). A yes/no question. Yes starts Neutrino without the VMC; No goes back to the 
-menu.
+- comment: Network (SMB or NFS) game set to Neutrino with a VMC on the share, which this Neutrino cannot write (NFS, an older Neutrino on SMB, or a read-only share). A yes/no question. Yes starts Neutrino without the VMC; No goes back to the menu.
   label: NEUTRINO_NET_VMC_WARN
-  string: Neutrino 无法写入网络共享目录中的虚拟记忆卡。是否在不使用虚拟记忆卡的情况下启动 
-Neutrino？游戏存档将保存到实体记忆卡。
-
-- comment: Check for Updates. The release's language files were downloaded, but none of them is a language this device 
-has. Nothing was changed.
+  string: Neutrino 无法写入网络共享目录中的虚拟记忆卡。是否在不使用虚拟记忆卡的情况下启动 Neutrino？游戏存档将保存到实体记忆卡。
+- comment: Check for Updates. The release's language files were downloaded, but none of them is a language this device has. Nothing was changed.
   label: UPDATE_LANGUAGES_NONE
   string: 此版本不包含适用于当前设备的语言文件。原有文件未作更改。
-
 - comment: Settings > Theme > Colors. A row whose choices set all the colours at once.
   label: COLOR_SCHEME
   string: 配色方案
-
 - comment: Settings > Theme > Colors, hint for the Color Scheme row.
   label: HINT_COLOR_SCHEME
   string: 一次性设置下方所有颜色。选择“自定义”可保留当前设置。
-
 - comment: Settings > Theme > Colors, Color Scheme choice. The colors you set yourself.
   label: COLOR_CUSTOM
   string: 自定义
-
 - comment: Settings > Theme > Colors, Color Scheme choice.
   label: COLOR_RED
   string: 红色
-
 - comment: Settings > Theme > Colors, Color Scheme choice.
   label: COLOR_GREEN
   string: 绿色
-
 - comment: Settings > Theme > Colors, Color Scheme choice.
   label: COLOR_PURPLE
   string: 紫色
-
 - comment: Settings > Theme > Colors, Color Scheme choice.
   label: COLOR_ORANGE
   string: 橙色
-
 - comment: Settings > Theme > Colors, Color Scheme choice.
   label: COLOR_TEAL
   string: 青绿色
-
 - comment: Settings > Theme > Colors, Color Scheme choice.
   label: COLOR_PINK
   string: 粉色
-
 - comment: Settings > Theme > Colors, Color Scheme choice.
   label: COLOR_GRAY
   string: 灰色
-- comment: Network page, NFS. An optional second export that holds the EMBER folder (Ember PS1 games) and their ART 
-folder. Keep "server:/export" as it is.
+- comment: Network page, NFS. An optional second export that holds the EMBER folder (Ember PS1 games) and their ART folder. Keep "server:/export" as it is.
   label: NFS_EMBER_EXPORT
   string: Ember 导出
-
 - label: HINT_NFS_EMBER_EXPORT
-  string: "可选。包含 Ember PS1 游戏的 EMBER 文件夹及其 ART 文件夹的 NFS 导出。可以使用同一服务器上的 
-/export，或其他服务器上的 server:/export（IP 地址或 NetBIOS 名称）。留空：从 NFS 导出读取 Ember 游戏。"
-
-- comment: Neutrino launch stopped because the drive could not report where the game's file (or its VMC) sits. %d is the 
-error number.
+  string: 可选。包含 Ember PS1 游戏的 EMBER 文件夹及其 ART 文件夹的 NFS 导出。可以使用同一服务器上的 /export，或其他服务器上的 server:/export（IP 地址或 NetBIOS 名称）。留空：从 NFS 导出读取 Ember 游戏。
+- comment: Neutrino launch stopped because the drive could not report where the game's file (or its VMC) sits. %d is the error number.
   label: NEUTRINO_FRAGMAP_FAILED
-  string: "无法读取此游戏文件在存储设备上的位置（错误代码 %d）。请在电脑上检查存储设备；已中止启动。"
-
+  string: 无法读取此游戏文件在存储设备上的位置（错误代码 %d）。请在电脑上检查存储设备；已中止启动。
 - label: DIAGNOSTICS_DEVICES
   string: 设备
-
 - label: DIAGNOSTICS_HARDWARE
   string: 硬件
-
 - label: DIAGNOSTICS_EMBER
   string: Ember 默认值
-
 - label: HINT_DIAGNOSTICS_SECTION
   string: 选中此行后，使用左或右键切换分类。再次选中可返回其他设置项。
-
-- comment: Network page, SMB. An optional second share on the same server that holds the EMBER folder (Ember PS1 games) 
-and their ART folder.
+- comment: Network page, SMB. An optional second share on the same server that holds the EMBER folder (Ember PS1 games) and their ART folder.
   label: SMB_EMBER_SHARE
   string: Ember 共享
-
 - label: HINT_SMB_EMBER_SHARE
-  string: "可选。同一服务器上的第二个共享，使用相同的用户名和密码，其中包含 Ember PS1 游戏的 EMBER 文件夹及其 ART 
-文件夹。留空：从主共享读取 Ember 游戏。"
-
+  string: 可选。同一服务器上的第二个共享，使用相同的用户名和密码，其中包含 Ember PS1 游戏的 EMBER 文件夹及其 ART 文件夹。留空：从主共享读取 Ember 游戏。
 - label: RA_PATCHES
   string: 游戏补丁
-
 - label: RA_PATCH_NONE
   string: 此游戏版本没有可用的补丁。
-
 - label: RA_PATCH_LOOKUP_FAILED
   string: 无法查找补丁。请检查游戏镜像和 xeRAbora 连接。
-
 - label: RA_PATCH_UNAVAILABLE
   string: 游戏补丁需要本地 PS2 镜像和 OPL 核心。
-
 - label: RA_PATCH_REMOVE
   string: 补丁目录不可用。是否移除已保存的补丁？
-
 - label: RA_PATCH_SAVED
   string: 补丁已保存。
-
 - label: RA_PATCH_REMOVED
   string: 已移除保存的补丁。
-
 - label: RA_PATCH_SAVE_FAILED
   string: 无法更新已保存的补丁。
-
 - label: RA_PATCH_IMAGE_CHANGED
   string: 已跳过保存的补丁。请在“游戏补丁”中检查游戏版本。
-
 - label: RA_UDPFS_NEUTRINO_BAD_FORMAT
   string: Neutrino 无法运行此格式。请在游戏的核心加载器中选择 <OPL>，以不启用成就的方式游玩。
-
 - label: RA_UDPFS_NEUTRINO_NOT_FOUND
   string: 未找到 Neutrino ELF。请安装 RA 套件中的 neutrino 文件夹，或选择 <OPL> 以不启用成就的方式游玩。
-
-- comment: OPL core launch stopped because the game file is in more pieces on the drive than the core can hold. First %d 
-is the number of pieces, second %d the limit.
+- comment: OPL core launch stopped because the game file is in more pieces on the drive than the core can hold. First %d is the number of pieces, second %d the limit.
   label: ERR_FRAGMENTED_COUNT
   string: OPL 核心无法处理过多的文件碎片（%d 个，上限 %d 个）。请在电脑上整理磁盘碎片；已中止启动。
-
 - comment: Game launch stopped because the game file on the drive is 0 bytes.
   label: ERR_GAME_FILE_EMPTY
   string: 存储设备上的游戏文件为空。请重新复制游戏；已中止启动。
-
 - label: MODE9
   string: 模式 9
-
 - label: HINT_MODE9
-  string: 寻道延迟 -- 对于在高速设备上运行时容易崩溃或丢失声音的游戏，在跳跃读取前模拟光盘寻道等待时间（根据距离约 60-400 
-毫秒）。Tales of the Abyss (USA) 始终启用此模式。
-
+  string: 寻道延迟 -- 对于在高速设备上运行时容易崩溃或丢失声音的游戏，在跳跃读取前模拟光盘寻道等待时间（根据距离约 60-400 毫秒）。Tales of the Abyss (USA) 始终启用此模式。
 - label: UPDATE_ERR_ART_BUSY
   string: 封面仍在加载。请等待加载完成后重试更新。
-
 - label: UPDATE_ERR_IO_QUEUE
   string: I/O 队列正忙，无法开始更新。请稍后重试。
-
 - label: ENABLEPNACH
   string: PCSX2 .pnach 补丁
-
 - label: HINT_ENABLEPNACH
   string: 应用 PATCHES/ 目录中针对各 ELF 的 PCSX2 .pnach 补丁，无需主代码（Mastercode）。
-
-- comment: Yes/no question when Neutrino will use port 445 instead of the configured SMB browse port. No returns to the 
-menu.
+- comment: Yes/no question when Neutrino will use port 445 instead of the configured SMB browse port. No returns to the menu.
   label: NEUTRINO_SMB_PORT_CONFIRM
-  string: Neutrino 使用 445 端口连接，而不是当前设置的 SMB 端口。服务器必须在 445 端口提供兼容的 SMB 服务。仍要尝试使用 
-Neutrino 吗？
-
-- comment: No longer shown (SHOW_CLOCK_MENUS replaced it). Shows the date and time on the main menu where the theme has a 
-clock.
+  string: Neutrino 使用 445 端口连接，而不是当前设置的 SMB 端口。服务器必须在 445 端口提供兼容的 SMB 服务。仍要尝试使用 Neutrino 吗？
+- comment: No longer shown (SHOW_CLOCK_MENUS replaced it). Shows the date and time on the main menu where the theme has a clock.
   label: SHOW_CLOCK
   string: 主菜单显示时钟
-
 - label: HINT_SHOW_CLOCK
   string: 在主菜单显示日期和时间。使用“日期和时间”中的时区。主题需包含 DateTimeText 元素才能显示。
-
-- comment: Network error. The SMB server answered but accepts none of the SMB versions RiptOPL speaks (2.0.2 to 3.0.2), 
-for example a server set to SMB 3.1.1 only.
+- comment: Network error. The SMB server answered but accepts none of the SMB versions RiptOPL speaks (2.0.2 to 3.0.2), for example a server set to SMB 3.1.1 only.
   label: NETWORK_STARTUP_ERROR_DIALECT
-  string: '%d: SMB 服务器不支持 RiptOPL 使用的任何 SMB 版本（2.0.2 至 3.0.2）。请将服务器最低 SMB 版本设置为 SMB2 或 
-SMB3_00，而不是仅支持 SMB3（3.1.1）。'
-
+  string: '%d: SMB 服务器不支持 RiptOPL 使用的任何 SMB 版本（2.0.2 至 3.0.2）。请将服务器最低 SMB 版本设置为 SMB2 或 SMB3_00，而不是仅支持 SMB3（3.1.1）。'
 - comment: Display > Screen setting (septo's request). On draws dark scanlines over the menu, never over games.
   label: CRT_FILTER
   string: CRT 滤镜
-
 - label: HINT_CRT_FILTER
   string: 在菜单上添加暗色扫描线，让平面屏幕呈现 CRT 显示效果。不影响游戏画面。
-
-- comment: Theme & Artwork > Theme > Clock, the third choice after Off and On. The clock shows hours, minutes and 
-seconds.
+- comment: Theme & Artwork > Theme > Clock, the third choice after Off and On. The clock shows hours, minutes and seconds.
   label: CLOCK_SECONDS
   string: 开启（显示秒数）
-
-- comment: Theme & Artwork > Theme setting. Shows the console's temperature where the theme has a TemperatureText 
-element, and in the Start menu.
+- comment: Theme & Artwork > Theme setting. Shows the console's temperature where the theme has a TemperatureText element, and in the Start menu.
   label: SHOW_TEMPERATURE
   string: 主机温度
-
 - label: HINT_SHOW_TEMPERATURE
   string: 在 Start 菜单及主题指定的位置显示主机温度（来自 CD/DVD 控制器的温度传感器）。部分主机无法提供此数据。
-
 - comment: Per-game compatibility mode. Neutrino core only (its MODE0, -gc=0).
   label: MODE10
   string: 模式 10
-
 - label: HINT_MODE10
   string: 仅限 Neutrino -- 加快光盘读取速度（-gc=0）。可能有助于解决游戏卡顿或加载缓慢的问题。
-
-- comment: Theme & Artwork > Theme setting (replaces SHOW_CLOCK, which said main menu only). Shows the time in the Start 
-menu and the date and time where the theme has a clock.
+- comment: Theme & Artwork > Theme setting (replaces SHOW_CLOCK, which said main menu only). Shows the time in the Start menu and the date and time where the theme has a clock.
   label: SHOW_CLOCK_MENUS
   string: 时钟
-
 - label: HINT_SHOW_CLOCK_MENUS
   string: 在 Start 菜单显示时间，并在主菜单主题指定的位置（DateTimeText）显示日期和时间。使用“日期和时间”中的时区。
-
 - comment: Optional offline language cache; confirm before using storage.
   label: LANG_CACHE_ASK
   string: 是否保存此语言的本地副本，以便离线使用？
-
 - label: LANG_CACHE_FAILED
-  string: "语言文件未能缓存。请检查剩余空间，或将语言文件复制到 ELF 所在目录。当前语言选择保持不变。"
-
+  string: 语言文件未能缓存。请检查剩余空间，或将语言文件复制到 ELF 所在目录。当前语言选择保持不变。
 - label: LANG_CACHE_FONT_MISSING
-  string: "语言文件已保存，但其专用字体无法缓存。离线使用时可能有部分字符无法显示。请将对应字体复制到语言文件旁边。"
-
+  string: 语言文件已保存，但其专用字体无法缓存。离线使用时可能有部分字符无法显示。请将对应字体复制到语言文件旁边。
 - label: LANG_CACHE_FONT_ASK
-  string: "是否同时复制该语言的专用字体？选择“否”可节省空间，但离线使用时可能有部分字符无法显示。"
-
+  string: 是否同时复制该语言的专用字体？选择“否”可节省空间，但离线使用时可能有部分字符无法显示。
 - comment: Colors page, the boxes behind menus and lists.
   label: PANELCOLOR
   string: 菜单框
-
 - label: HINT_PANELCOLOR
   string: 菜单和列表背景框的颜色。默认跟随背景颜色，直到您手动修改。使用“重置颜色”可恢复跟随状态。
-
 - label: PANEL_OPACITY
   string: 菜单框不透明度
-
 - label: HINT_PANEL_OPACITY
   string: 设置菜单和列表背景框的不透明程度。数值越低，背景越容易透出来。
-
-- comment: UDPFS POPSTARTER launch stopped because IPCONFIG.DAT or UDPFSCONFIG.DAT could not be written to the memory 
-card.
+- comment: UDPFS POPSTARTER launch stopped because IPCONFIG.DAT or UDPFSCONFIG.DAT could not be written to the memory card.
   label: POPS_UDPFS_NET_ERR_IO
   string: 写入 POPSTARTER 的 UDPFS 网络配置到记忆卡时出错。
-
 - label: LAUNCH_NEUTRINO_DISC
   string: 使用 Neutrino 启动光盘
-
 - label: DISC_NEUTRINO
   string: Neutrino
-
 - label: DISC_NEUTRINO_ESR
   string: Neutrino（ESR）
-
 - label: DISC_NEUTRINO_MISSING
-  string: "未找到 Neutrino。请安装完整的运行环境，或设置 Neutrino 路径。"
-
+  string: 未找到 Neutrino。请安装完整的运行环境，或设置 Neutrino 路径。
 - label: DISC_ESR_RUNTIME
-  string: "ESR 运行环境不完整。请安装完整的最新版 Neutrino 运行环境，包括全部三个 ESR 模块。"
-
+  string: ESR 运行环境不完整。请安装完整的最新版 Neutrino 运行环境，包括全部三个 ESR 模块。
 - label: DISC_NEUTRINO_ARGS
-  string: "光盘启动参数与光盘模式冲突，或超出启动参数长度限制。请检查“设置 > PS2 游戏 > Neutrino”。"
-
+  string: 光盘启动参数与光盘模式冲突，或超出启动参数长度限制。请检查“设置 > PS2 游戏 > Neutrino”。
 - label: PS1_ART_NAMING
   string: PS1 封面命名方式
-
 - label: HINT_PS1_ART_NAMING
-  string: "Both（默认）：优先使用 GameID 查找封面，未找到时回退到文件名或文件夹名。GameID：仅使用游戏 ID。File/Folder 
-Name：仅使用文件名或文件夹名。"
-
+  string: Both（默认）：优先使用 GameID 查找封面，未找到时回退到文件名或文件夹名。GameID：仅使用游戏 ID。File/Folder Name：仅使用文件名或文件夹名。
 - label: PS1_ART_BOTH_CONFIRM
-  string: "同时使用两种封面命名方式可能增加查找次数。是否启用 Both？"
-
+  string: 同时使用两种封面命名方式可能增加查找次数。是否启用 Both？
 - label: RETROPLORE_SETTINGS
   string: retrOPLore 设置
-
 - label: HINT_RETROPLORE_SETTINGS
   string: 为此游戏设置旧版兼容模式及附加启动参数。
-
 - label: RETROPLORE_SETTING_ARGS
   string: 请在“附加 retrOPLore 参数”中设置 -gsm= 或 -mc0=/-mc1=。
-
 - label: RETROPLORE_SETTING_UNAVAILABLE
   string: 此设置仅适用于 OPL 和 Neutrino 核心。
-
 - comment: xeRAbora 2.5.0 switch on the RetroAchievements page (ra_flush in the xeRAbora loader).
   label: RA_FLUSH
   string: RA 精确内存读取
-
 - label: HINT_RA_FLUSH
   string: 每次 RA 读取前将数据缓存写入内存。可能会降低运行速度。
-
 - comment: Game patches, when the xeRAbora PC client has HARDCORE switched on and sends no patches.
   label: RA_PATCH_HARDCORE
   string: 硬核模式下已关闭补丁。请在电脑客户端中关闭硬核模式。
-
 - comment: 'Settings: the empty Server tab of the UDPBD-only build while its network source is Off.'
   label: NET_UDPBD_OFF_HINT
   string: 网络块设备已关闭 -- 请先在“设备 > 启动模式”中将“网络连接”设置为“自动”或“手动”。
-
 - comment: Start menu item that opens the checklist of hidden games.
   label: MANAGE_HIDDEN_GAMES
   string: 管理隐藏游戏
-
 - comment: Shown when the selected device has no games available to manage.
   label: HIDDEN_MANAGER_EMPTY
   string: 此设备没有可隐藏的游戏。
-
 - comment: Toast after saving changes in Manage Hidden Games. %d is the number of hidden games.
   label: HIDDEN_MANAGER_SAVED
   string: 隐藏游戏列表已更新（已隐藏 %d 个）
-
 - comment: Asked when leaving Manage Hidden Games with unsaved toggles.
   label: HIDDEN_MANAGER_SAVE_PROMPT
   string: 是否保存对隐藏游戏的更改？
-
 - comment: Button hint for toggling a row in Manage Hidden Games.
   label: HIDDEN_MANAGER_TOGGLE
   string: 切换
-
 - comment: Button hint for saving in Manage Hidden Games.
   label: HIDDEN_MANAGER_SAVE
   string: 保存
-
 - comment: Subtitle counter in Manage Hidden Games (%d hidden of %d total).
   label: HIDDEN_MANAGER_COUNT
   string: 已隐藏 %d / %d
-
 - comment: Manage Hidden Games, when a device's hidden.txt could not be read. That device's games are left out.
   label: HIDDEN_LIST_READ_FAILED
   string: 无法读取某个设备的隐藏列表，因此未显示该设备中的游戏。请在设备恢复响应后重试。
-
-- comment: Manage Hidden Games, when the device was swapped or re-plugged while the list was open. Nothing is written to 
-it.
+- comment: Manage Hidden Games, when the device was swapped or re-plugged while the list was open. Nothing is written to it.
   label: HIDDEN_DEVICE_CHANGED
   string: 列表打开期间设备发生了变化，因此未向该设备保存任何内容。
-
-- comment: Manage Hidden Games, when a device's hidden.txt is bigger than this keeps. The numbers are the most names, the 
-longest name in characters and the file's size in KB. That device's games are left out.
+- comment: Manage Hidden Games, when a device's hidden.txt is bigger than this keeps. The numbers are the most names, the longest name in characters and the file's size in KB. That device's games are left out.
   label: HIDDEN_LIST_TOO_LONG
-  string: "设备的 hidden.txt 文件超出支持范围：最多 %d 个名称，每个名称最多 %d 个字符，文件总大小最多 %d 
-KB。因此未显示该设备中的游戏。请在电脑上缩小文件后，重新打开“管理隐藏游戏”。"
-
+  string: 设备的 hidden.txt 文件超出支持范围：最多 %d 个名称，每个名称最多 %d 个字符，文件总大小最多 %d KB。因此未显示该设备中的游戏。请在电脑上缩小文件后，重新打开“管理隐藏游戏”。
 - comment: Hide Game / Show Game Again, when the game's hidden.txt could not be read. Nothing was changed.
   label: HIDDEN_LIST_UNREADABLE
   string: 无法读取游戏所在设备的隐藏列表，因此未作任何更改。请在设备恢复响应后重试。
-
-- comment: Manage Hidden Games, when memory ran out while listing the games. Those listed are shown; saving leaves the 
-others as they are.
+- comment: Manage Hidden Games, when memory ran out while listing the games. Those listed are shown; saving leaves the others as they are.
   label: HIDDEN_LIST_NO_MEMORY
   string: 内存不足，无法列出所有游戏，因此部分游戏未显示。保存时只会修改当前列表中显示的游戏。
-
 - comment: Date and Time row, default off. Set from Internet once at every start, in the background.
   label: DATE_TIME_AUTO
   string: 启动时自动校准
-
 - label: HINT_DATE_TIME_AUTO
-  string: "每次启动 RiptOPL 时，在后台自动从互联网同步主机时钟。使用 UDPBD 或 UDPFS 时不可用。"
-
-- comment: Before a PS1 game over UDPFS starts in POPSTARTER. The numbers are two IP addresses, the one on the memory 
-card and the one RiptOPL uses.
+  string: 每次启动 RiptOPL 时，在后台自动从互联网同步主机时钟。使用 UDPBD 或 UDPFS 时不可用。
+- comment: Before a PS1 game over UDPFS starts in POPSTARTER. The numbers are two IP addresses, the one on the memory card and the one RiptOPL uses.
   label: POPS_UDPFS_NET_MISMATCH
-  string: "记忆卡中 POPSTARTER 的 UDPFS 网络设置与当前网络不匹配，游戏可能无法找到服务器。记忆卡上的 PS2 地址为 
-%d.%d.%d.%d，RiptOPL 使用的地址为 %d.%d.%d.%d。是否让 POPSTARTER 也使用 RiptOPL 
-的地址？选择“否”将使用记忆卡中的原有设置启动游戏。"
-
-- comment: Before a PS1 game over UDPFS starts in POPSTARTER. The numbers are two IP addresses, the server on the memory 
-card and the server RiptOPL is connected to.
+  string: 记忆卡中 POPSTARTER 的 UDPFS 网络设置与当前网络不匹配，游戏可能无法找到服务器。记忆卡上的 PS2 地址为 %d.%d.%d.%d，RiptOPL 使用的地址为 %d.%d.%d.%d。是否让 POPSTARTER 也使用 RiptOPL 的地址？选择“否”将使用记忆卡中的原有设置启动游戏。
+- comment: Before a PS1 game over UDPFS starts in POPSTARTER. The numbers are two IP addresses, the server on the memory card and the server RiptOPL is connected to.
   label: POPS_UDPFS_SERVER_MISMATCH
-  string: "记忆卡中 POPSTARTER 的 UDPFS 设置指向另一台服务器，游戏可能无法找到。记忆卡上的服务器地址为 
-%d.%d.%d.%d，RiptOPL 当前连接的服务器地址为 %d.%d.%d.%d。是否让 POPSTARTER 也使用 RiptOPL 
-当前连接的服务器？选择“否”将使用记忆卡中的原有设置启动游戏。"
-
+  string: 记忆卡中 POPSTARTER 的 UDPFS 设置指向另一台服务器，游戏可能无法找到。记忆卡上的服务器地址为 %d.%d.%d.%d，RiptOPL 当前连接的服务器地址为 %d.%d.%d.%d。是否让 POPSTARTER 也使用 RiptOPL 当前连接的服务器？选择“否”将使用记忆卡中的原有设置启动游戏。
 - comment: xeRAbora 2.6.0 switch on the RetroAchievements page (ra_pc_games in the xeRAbora loader).
   label: RA_PCGAMES
   string: 来自电脑的游戏（实验性）
-
 - label: HINT_RA_PCGAMES
   string: 通过网络（UDPFS）从 xeRAbora 电脑客户端启动游戏。
-
 - comment: Notice shown when xeRAbora on the PC starts a game on this console.
   label: RA_PC_STARTING
   string: 正在启动电脑上的游戏
-
 - comment: Notice shown when a PC-launched game fails to prepare before boot.
   label: RA_PC_START_FAILED
   string: 无法启动游戏
-
-- comment: "UNUSED / RESERVED: a Neutrino launch leaves the card that holds its files alone and says 
-MMCE_GAMEID_NEUTRINO_SKIP."
+- comment: 'UNUSED / RESERVED: a Neutrino launch leaves the card that holds its files alone and says MMCE_GAMEID_NEUTRINO_SKIP.'
   label: MMCE_GAMEID_NEUTRINO_CARD_WARNING
-  string: GameID 可能导致无法访问此记忆卡上的 Neutrino 文件。如果启动失败，请将 Neutrino 移至其他设备，或关闭 GameID 
-功能。
-
-- comment: "Shown once before launching an OPL-core game when IGR Path starts with hdd0: or ata: but is malformed."
+  string: GameID 可能导致无法访问此记忆卡上的 Neutrino 文件。如果启动失败，请将 Neutrino 移至其他设备，或关闭 GameID 功能。
+- comment: 'Shown once before launching an OPL-core game when IGR Path starts with hdd0: or ata: but is malformed.'
   label: IGR_HDD_PATH_INVALID
-  string: "内置硬盘的 IGR 路径格式无效。APA 硬盘请使用 hdd0:<分区>:pfs:/path.elf；exFAT 硬盘请使用 ata0:/path.elf。IGR 
-将回退至 PS2 浏览器。"
-
-- comment: Shown once before launching an OPL-core game when an internal HDD IGR Path is set on a RiptOPLite build that 
-omits the required HDD drivers.
+  string: 内置硬盘的 IGR 路径格式无效。APA 硬盘请使用 hdd0:<分区>:pfs:/path.elf；exFAT 硬盘请使用 ata0:/path.elf。IGR 将回退至 PS2 浏览器。
+- comment: Shown once before launching an OPL-core game when an internal HDD IGR Path is set on a RiptOPLite build that omits the required HDD drivers.
   label: IGR_HDD_DRIVERS_MISSING
-  string: "当前版本未包含该 IGR 路径所需的内置硬盘驱动。请使用完整版 RiptOPL、支持硬盘的 RiptOPLite，或 mc0:/、mass:/ 
-路径。IGR 将回退至 PS2 浏览器。"
-
+  string: 当前版本未包含该 IGR 路径所需的内置硬盘驱动。请使用完整版 RiptOPL、支持硬盘的 RiptOPLite，或 mc0:/、mass:/ 路径。IGR 将回退至 PS2 浏览器。
 - comment: Optional UDPFS server IP filter on the Network page. 0.0.0.0 discovers automatically.
   label: UDPFS_SERVER
   string: UDPFS 服务器
-
 - label: HINT_UDPFS_SERVER
-  string: "UDPFS 服务器的 IP 地址（可选）。保留 0.0.0.0 即可自动发现。Neutrino 游戏仍会使用第一个响应的服务器。"
-
+  string: UDPFS 服务器的 IP 地址（可选）。保留 0.0.0.0 即可自动发现。Neutrino 游戏仍会使用第一个响应的服务器。
 - comment: Shown when another UDPFS server took over while a game was being prepared, so the game was not started.
   label: UDPFS_SERVER_CHANGED
   string: 游戏未启动：准备游戏期间有另一台 UDPFS 服务器响应。请在“设置 > 网络”中填写 UDPFS 服务器的地址，然后重试。
-
 - comment: Start menu entry that switches an MMCE card (SD2PSX, MemCard PRO2) back to its boot card.
   label: MMCE_BOOTCARD
   string: 加载 MMCE 启动卡
-
 - label: MMCE_BOOTCARD_LOADED
   string: 已加载启动卡
-
 - label: MMCE_BOOTCARD_NO_CARD
   string: 没有 MMCE 卡响应
-
-- comment: Shown before a Neutrino launch when a virtual HDD file (-ata0, -ata0id or -ata1) can't be used. The file's 
-path follows on the next line.
+- comment: Shown before a Neutrino launch when a virtual HDD file (-ata0, -ata0id or -ata1) can't be used. The file's path follows on the next line.
   label: NEUTRINO_DRIVE_LEFT_OUT
   string: 此游戏将不使用该虚拟硬盘文件启动。该文件必须与游戏位于同一设备，且不能存放在内置硬盘、SMB 或 NFS 上。
-
 - comment: Per-game switch that gives a Neutrino game a virtual PS2 hard drive.
   label: NEUTRINO_HDD
   string: 虚拟硬盘
-
 - label: HINT_NEUTRINO_HDD
-  string: "为需要硬盘的少数 PS2 游戏提供虚拟硬盘文件：游戏所在设备上的 HDD/hdd0.img。如果文件不存在，RiptOPL 
-会询问是否创建（MMCE 除外）。内置硬盘、SMB 和 NFS 不支持此功能。"
-
-- comment: Asked before a Neutrino launch when the game's virtual hard drive is on but its file does not exist. The 
-file's path follows on the next line. Accept creates it, Back starts the game without it.
+  string: 为需要硬盘的少数 PS2 游戏提供虚拟硬盘文件：游戏所在设备上的 HDD/hdd0.img。如果文件不存在，RiptOPL 会询问是否创建（MMCE 除外）。内置硬盘、SMB 和 NFS 不支持此功能。
+- comment: Asked before a Neutrino launch when the game's virtual hard drive is on but its file does not exist. The file's path follows on the next line. Accept creates it, Back starts the game without it.
   label: NEUTRINO_DRIVE_CREATE
   string: 此游戏的虚拟硬盘文件尚不存在。是否创建一个 40 GB 的空白硬盘？如果不创建，游戏将不使用虚拟硬盘启动。
-
 - comment: While that file is created. The percent done follows.
   label: NEUTRINO_DRIVE_CREATING
   string: 正在创建虚拟硬盘...
-
 - comment: After that failed or was stopped. The file's path follows on the next line.
   label: NEUTRINO_DRIVE_NOT_CREATED
-  string: 虚拟硬盘未能创建，游戏将不使用虚拟硬盘启动。需要至少 40 GB 可用空间。USB、SD 或 iLink 
-设备必须提供连续空间，且文件系统必须为 exFAT。
-
-- comment: PADEMU settings, USB mode. Starts a non-official DualShock 4 the way a PC does; off keeps the original 
-start-up.
+  string: 虚拟硬盘未能创建，游戏将不使用虚拟硬盘启动。需要至少 40 GB 可用空间。USB、SD 或 iLink 设备必须提供连续空间，且文件系统必须为 exFAT。
+- comment: PADEMU settings, USB mode. Starts a non-official DualShock 4 the way a PC does; off keeps the original start-up.
   label: PADEMU_DS4_CLONE
   string: 仿制 DS4 兼容模式
-
 - label: HINT_PADEMU_DS4_CLONE
   string: 按照 PC 的方式启动仿制 DS4 手柄。全局启用后，也会应用于 RiptOPL 菜单。
-
 - comment: Ember settings row, On or Off.
   label: EMBER_MMCE_GAMEID
   string: Ember 向 MMCE 发送 GameID
-
 - label: HINT_EMBER_MMCE_GAMEID
-  string: Ember 游戏也会将 GameID 发送给“启动时发送 GameID”中选定的 MMCE 卡，使其切换到对应游戏的记忆卡。如果 Ember 
-使用自身的记忆卡文件保存数据，则无需启用此选项。
-
-- comment: "Warning before a Neutrino launch: the game has a VMC in slot 2, which Neutrino does not emulate. The game 
-uses the real memory card in slot 2."
+  string: Ember 游戏也会将 GameID 发送给“启动时发送 GameID”中选定的 MMCE 卡，使其切换到对应游戏的记忆卡。如果 Ember 使用自身的记忆卡文件保存数据，则无需启用此选项。
+- comment: 'Warning before a Neutrino launch: the game has a VMC in slot 2, which Neutrino does not emulate. The game uses the real memory card in slot 2.'
   label: NEUTRINO_VMC_SLOT2
   string: Neutrino 不支持插槽 2 中的虚拟记忆卡（VMC），将不使用该 VMC 启动游戏。
-
-- comment: Settings, Network, Server (while Protocol is UDPFS), and a game's own settings (Modes page). UDPFS games on 
-the OPL core only.
+- comment: Settings, Network, Server (while Protocol is UDPFS), and a game's own settings (Modes page). UDPFS games on the OPL core only.
   label: ONLINE_PLAY
   string: 在线游戏（UDPFS）
-
 - label: HINT_ONLINE_PLAY
-  string: 实验性功能。开启：通过 UDPFS 使用 OPL 
-核心运行的游戏可以使用网络适配器进行在线游戏。关闭：游戏无法检测到网络适配器。默认值遵循“设置 > 网络 > 
-服务器”中的全局设置。
-
+  string: 实验性功能。开启：通过 UDPFS 使用 OPL 核心运行的游戏可以使用网络适配器进行在线游戏。关闭：游戏无法检测到网络适配器。默认值遵循“设置 > 网络 > 服务器”中的全局设置。
 - label: HINT_ONLINE_PLAY_GLOBAL
-  string: 实验性功能。开启：通过 UDPFS 使用 OPL 核心运行的游戏可以使用网络适配器进行在线游戏，但会占用部分 IOP 
-内存。关闭：游戏无法检测到网络适配器。每个游戏也可以单独设置。
-
-- comment: "Library > Lists setting, On or Off. Hides apps whose title contains Disc 2 or higher."
+  string: 实验性功能。开启：通过 UDPFS 使用 OPL 核心运行的游戏可以使用网络适配器进行在线游戏，但会占用部分 IOP 内存。关闭：游戏无法检测到网络适配器。每个游戏也可以单独设置。
+- comment: Library > Lists setting, On or Off. Hides apps whose title contains Disc 2 or higher.
   label: APPS_HIDE_MULTIDISC
   string: 隐藏多碟应用（第 2 碟及以上）
-
 - label: HINT_APPS_HIDE_MULTIDISC
   string: 隐藏标题中包含 Disc 2 或更高碟数标记的应用（例如额外的 PS1 POPSTARTER ELF 光盘文件）。仅影响应用列表。
-
-- comment: "Neutrino Launch Args (v1.9.0-beta6+): -dev9=hide|share|online picker (online: NARGS_DEV9_ONLINE) and -log=udp 
-toggle."
+- comment: 'Neutrino Launch Args (v1.9.0-beta6+): -dev9=hide|share|online picker (online: NARGS_DEV9_ONLINE) and -log=udp toggle.'
   label: NARGS_DEV9
   string: DEV9 访问权限（-dev9）
-
 - label: HINT_NARGS_DEV9
-  string: "控制 Neutrino v1.9.0-beta6+ 中游戏对 
-DEV9（硬盘和网络）的访问方式。默认：隐藏（使用虚拟硬盘时为共享）。共享：允许内置硬盘游戏使用网络，或网络游戏使用硬盘。"
-
+  string: 控制 Neutrino v1.9.0-beta6+ 中游戏对 DEV9（硬盘和网络）的访问方式。默认：隐藏（使用虚拟硬盘时为共享）。共享：允许内置硬盘游戏使用网络，或网络游戏使用硬盘。
 - label: NARGS_DEV9_HIDE
   string: 隐藏
-
 - label: NARGS_DEV9_SHARE
   string: 共享
-
 - label: NARGS_LOG_UDP
   string: UDP 日志（-log=udp）
-
 - label: HINT_NARGS_LOG_UDP
   string: 将 Neutrino 的启动日志通过 UDP 端口 18194 广播（v1.9.0-beta6+）。默认值遵循该游戏的全局设置。
-
 - label: EMBER_DEINTERLACE
   string: Ember 隔行扫描处理
-
 - label: HINT_EMBER_DEINTERLACE
-  string: "当 Ember 显示模式设为 480p 时，决定 PS1 游戏的 480i 
-画面如何显示。Blend：画面柔和流畅。Weave：保留每一条原始扫描线，但运动物体可能出现梳齿状失真。Progressive（Ember 
-0.81）：画面最清晰；如果游戏出现问题，请改用 Blend。"
-
+  string: 当 Ember 显示模式设为 480p 时，决定 PS1 游戏的 480i 画面如何显示。Blend：画面柔和流畅。Weave：保留每一条原始扫描线，但运动物体可能出现梳齿状失真。Progressive（Ember 0.81）：画面最清晰；如果游戏出现问题，请改用 Blend。
 - label: EMBER_DEFLICKER
   string: Ember 防闪烁
-
 - label: HINT_EMBER_DEFLICKER
-  string: "开启：减少 PS1 游戏 480i 画面的上下闪烁，同时使画面略微柔和。480p 下无效果。需要 Ember 0.81。"
-
+  string: 开启：减少 PS1 游戏 480i 画面的上下闪烁，同时使画面略微柔和。480p 下无效果。需要 Ember 0.81。
 - label: EMBER_SHADING_24D
   string: 24 位（暗色）
-
 - label: EMBER_MEMORY_CARD
   string: Ember 记忆卡
-
 - label: HINT_EMBER_MEMORY_CARD
-  string: "PS1 游戏的存档位置。VMC：保存在游戏目录中的虚拟记忆卡文件。PS2：使用 PS2 记忆卡保存 PS1 
-存档。PS1：使用插槽中的 PS1 记忆卡。MMCE：使用处于 PS2 模式的 MMCE 卡中的游戏专属 PS1 记忆卡。需要 Ember 0.81。"
-
-- comment: "The menu that the PS1 emulator Ember opens in a running game. On, Alt and Off choose its button combination."
+  string: PS1 游戏的存档位置。VMC：保存在游戏目录中的虚拟记忆卡文件。PS2：使用 PS2 记忆卡保存 PS1 存档。PS1：使用插槽中的 PS1 记忆卡。MMCE：使用处于 PS2 模式的 MMCE 卡中的游戏专属 PS1 记忆卡。需要 Ember 0.81。
+- comment: The menu that the PS1 emulator Ember opens in a running game. On, Alt and Off choose its button combination.
   label: EMBER_MENU
   string: Ember 菜单
-
 - label: HINT_EMBER_MENU
-  string: "设置在游戏中打开 Ember 菜单的按键组合。On：L1+L2+R1+R2+SELECT+START。Alt（Ember 
-0.81）：L2+R2+START+右方向键，适用于游戏本身占用了默认组合的情况。Off：禁用菜单，因此也无法使用退出游戏功能。"
-
-- comment: "Settings > PS1 Games > Ember. The program that Exit Game in the menu of Ember, the PS1 emulator, starts. IGR 
-= in-game reset, as in IGR Path."
+  string: 设置在游戏中打开 Ember 菜单的按键组合。On：L1+L2+R1+R2+SELECT+START。Alt（Ember 0.81）：L2+R2+START+右方向键，适用于游戏本身占用了默认组合的情况。Off：禁用菜单，因此也无法使用退出游戏功能。
+- comment: Settings > PS1 Games > Ember. The program that Exit Game in the menu of Ember, the PS1 emulator, starts. IGR = in-game reset, as in IGR Path.
   label: EMBER_EXIT_PATH
   string: Ember IGR 路径
-
 - label: HINT_EMBER_EXIT_PATH
-  string: "设置在 Ember 菜单中选择“退出游戏”时启动的程序，即 ELF 文件的完整路径，例如 mc0:/APPS/RIPTOPL.ELF。留空：返回 
-PS2 浏览器。记忆卡路径区分大小写。"
-
+  string: 设置在 Ember 菜单中选择“退出游戏”时启动的程序，即 ELF 文件的完整路径，例如 mc0:/APPS/RIPTOPL.ELF。留空：返回 PS2 浏览器。记忆卡路径区分大小写。
 - label: EMBER_DEBUG
   string: Ember 启动日志
-
 - label: HINT_EMBER_DEBUG
   string: 开启：Ember 会在电视屏幕上显示启动日志，方便您报告问题。
-
-- comment: "Rename in a game's menu, for a game whose file cannot get another name: it is its own partition, or its 
-server cannot do it. Show CFG Titles in Game Lists is the setting CFG_TITLES."
+- comment: 'Rename in a game''s menu, for a game whose file cannot get another name: it is its own partition, or its server cannot do it. Show CFG Titles in Game Lists is the setting CFG_TITLES.'
   label: RENAME_UNSUPPORTED
   string: 无法在此处重命名此游戏。请开启“在游戏列表中显示 CFG 标题”，改为设置游戏显示名称。
-
-- comment: "DEV9 Access (NARGS_DEV9): the game uses the network adapter for its own online play."
+- comment: 'DEV9 Access (NARGS_DEV9): the game uses the network adapter for its own online play.'
   label: NARGS_DEV9_ONLINE
   string: 在线
-
-- comment: "Message when a game is started from the list while its UDPFS server does not answer."
+- comment: Message when a game is started from the list while its UDPFS server does not answer.
   label: UDPFS_NO_ANSWER
   string: 游戏未启动：UDPFS 服务器无响应。
-
-- comment: "Hint of Show CFG Titles in Game Lists (CFG_TITLES), in place of HINT_CFG_TITLES."
+- comment: Hint of Show CFG Titles in Game Lists (CFG_TITLES), in place of HINT_CFG_TITLES.
   label: HINT_CFG_TITLES_RENAME
-  string: "显示各游戏 CFG 文件中的 Title，而不是文件名，并按标题排序。每次刷新列表时都需要读取所有 CFG 
-文件，因此列表加载速度会变慢。重命名时，有 Title 的游戏会修改标题，其他游戏则修改文件名。"
-
-- comment: "Hint of DEV9 Access (NARGS_DEV9), in place of HINT_NARGS_DEV9."
+  string: 显示各游戏 CFG 文件中的 Title，而不是文件名，并按标题排序。每次刷新列表时都需要读取所有 CFG 文件，因此列表加载速度会变慢。重命名时，有 Title 的游戏会修改标题，其他游戏则修改文件名。
+- comment: Hint of DEV9 Access (NARGS_DEV9), in place of HINT_NARGS_DEV9.
   label: HINT_NARGS_DEV9_ONLINE
-  string: "控制 Neutrino v1.9.0-beta6+ 中游戏对 
-DEV9（硬盘和网络）的访问方式。默认：隐藏（使用虚拟硬盘时为共享）。共享：允许内置硬盘游戏使用网络，或网络游戏使用硬盘。在线：允许 
-UDPFS 游戏进行在线游戏；需要 masoodskio 的 Neutrino，否则启动时会报错并停止。"
-
+  string: 控制 Neutrino v1.9.0-beta6+ 中游戏对 DEV9（硬盘和网络）的访问方式。默认：隐藏（使用虚拟硬盘时为共享）。共享：允许内置硬盘游戏使用网络，或网络游戏使用硬盘。在线：允许 UDPFS 游戏进行在线游戏；需要 masoodskio 的 Neutrino，否则启动时会报错并停止。
 - label: LETTER_MENU_STAYS
   string: 字母菜单保持打开
-
 - label: HINT_LETTER_MENU_STAYS
   string: 使用 L1、R1、左或右方向键选择字母。按确认键跳转到对应字母。按取消键关闭菜单。
+- comment: Message when a PS1 game stored on an MMCE is started while the setting Ember Memory Cards (EMBER_MEMORY_CARD) is MMCE.
+  label: EMBER_MMCE_CARD
+  string: Ember 记忆卡已设为 MMCE。对存储在 MMCE 本身上的游戏来说，该设置无效。请选择 VMC、PS1 或 PS2。
