@@ -43,7 +43,7 @@ gui_strings:
 
 - comment: Localized language name
   label: LOCALE
-  string: 中文 (内置)
+  string: 汉语 (内置)
 - label: SAVE_CHANGES
   string: 保存设置
 - label: BACK
