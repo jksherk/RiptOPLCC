@@ -1,0 +1,32 @@
+name: Build Patched RiptOPL
+
+on:
+  push:
+    branches: [ patch-build ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup ps2build SDK
+        uses: ./.github/actions/ps2build-sdk
+
+      - name: Fetch assets
+        run: |
+          python tools/assets.py fetch
+          python tools/assets.py lang
+
+      - name: Build standard RiptOPL (LLVM)
+        run: |
+          python tools/build_edition.py riptopl
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: riptopl-patched
+          path: dist/
+          retention-days: 7
