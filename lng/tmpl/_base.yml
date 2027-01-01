@@ -306,8 +306,6 @@ gui_strings:
   string: BDM前缀路径
 - label: HINT_EXITPATH
   string: IGR 后启动自定义 ELF。支持记忆卡（mc0:/mc1:）、FAT32 USB（mass:/）、内置 APA 
-硬盘（hdd0:<分区>:pfs:/...）以及内置 exFAT 硬盘（ata0:/）。使用 USB 时，RiptOPL 会提示将驱动添加到 
-SYS-CONF。重置后无法访问 MMCE，需通过 PS2BBL 等记忆卡加载器进行链式启动。
 - label: HINT_SPINDOWN
   string: 数值以分钟计，设为0则禁用降速
 - label: HDD_SPINDOWN
