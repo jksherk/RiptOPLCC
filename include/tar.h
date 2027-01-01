@@ -19,6 +19,8 @@
 // interchangeable with wOPL/sOPL's, which is acceptable -- the file is a regenerable cache.
 #define ARC_VERSION     4
 #define ARC_ART_VERSION 5 // ART only: wider names; rebuild old art_cache.bin, not the archive
+#define ARC_CHT_VERSION 5 // CHT only: game-name keys; rebuild old cht_cache.bin, not the archive
+#define TAR_CHT_NAME_MAX (160 + 5) // ISO_GAME_NAME_MAX plus ".cht" and the terminator
 
 typedef struct
 {
@@ -54,7 +56,7 @@ typedef struct
 typedef struct
 {
     TarEntryBase base;
-    char filename[20]; // CHT: "SLUS_203.70.cht"
+    char filename[TAR_CHT_NAME_MAX]; // CHT: "<game name>.cht"
 } TarEntryCht;
 
 typedef struct

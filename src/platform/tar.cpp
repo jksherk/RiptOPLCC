@@ -58,6 +58,15 @@ static const TarDevice gDevices[] = {
     {"udpfs:", "udpfs:/"},
     {NULL, NULL}};
 
+static u32 tarCacheVersion(TarKind kind)
+{
+    if (kind == TAR_KIND_ART)
+        return ARC_ART_VERSION;
+    if (kind == TAR_KIND_CHT)
+        return ARC_CHT_VERSION;
+    return ARC_VERSION;
+}
+
 static const TarKindInfo gTarInfo[TAR_KIND_MAX] = {
     {"ART/art.tar", "art_cache.bin", sizeof(TarEntryArt)},
     {"CHT/cht.tar", "cht_cache.bin", sizeof(TarEntryCht)},
@@ -171,7 +180,7 @@ static int tarReadCache(const char *cachePath, const char *tarPath, TarKind kind
         return -1;
     const TarCacheHeader *hdr = &header;
 
-    if (memcmp(hdr->magic, ARC_MAGIC, 4) != 0 || hdr->version != (kind == TAR_KIND_ART ? ARC_ART_VERSION : ARC_VERSION))
+    if (memcmp(hdr->magic, ARC_MAGIC, 4) != 0 || hdr->version != tarCacheVersion(kind))
         return -1;
 
     struct stat stTar;
@@ -217,7 +226,7 @@ static int tarWriteCache(const char *cachePath, const struct stat *stTar, TarKin
 {
     TarCacheHeader hdr;
     memcpy(hdr.magic, ARC_MAGIC, 4);
-    hdr.version = kind == TAR_KIND_ART ? ARC_ART_VERSION : ARC_VERSION;
+    hdr.version = tarCacheVersion(kind);
     hdr.tarSize = stTar->st_size;
     hdr.entryCount = s_count[kind];
     hdr.tarTime = (u32)stTar->st_mtime;

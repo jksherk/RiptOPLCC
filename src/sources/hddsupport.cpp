@@ -2628,7 +2628,7 @@ static int hddTryNeutrinoLaunch(hdl_game_info_t *game, config_set_t *configSet)
         return 0;
     // Cheats, as on BDM: this game's settings, its pfs0:CHT/ file and the picker, handed to Neutrino.
     // Backing out stays in the menu; an autolaunch never reaches that question.
-    if (sbNeutrinoLoadCheats(gHDDPrefix, game->startup, configSet, neutrinoPath, neutrinoExtraArgs) < 0)
+    if (sbNeutrinoLoadCheats(gHDDPrefix, game->startup, game->name, configSet, neutrinoPath, neutrinoExtraArgs) < 0)
         return gAutoLaunchGame == NULL ? 1 : 0;
 #ifdef RETROACHIEVEMENTS
     if (!sbGameRAOff(configSet))
@@ -3020,7 +3020,7 @@ void HddSource::launch(item_list_t *itemList, int id, config_set_t *configSet)
         if (!sbGameRAOff(configSet))
             sbLoadWatchList(gHDDPrefix, game->startup);
 #endif
-        if ((result = sbLoadCheats(gHDDPrefix, game->startup, configSet)) < 0) {
+        if ((result = sbLoadCheats(gHDDPrefix, game->startup, game->name, configSet)) < 0) {
             // #265: let the user back out instead of sitting through the whole load. The helper does
             // the sbUnprepare itself -- see include/supportbase.h; skipping it breaks the NEXT launch.
             // `settings` is not assigned until below, so derive the common block from the IRX base.

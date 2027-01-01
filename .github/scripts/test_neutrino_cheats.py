@@ -323,13 +323,13 @@ if support.count('sbCheatsSelect(cheatMode, configSet);') != 2:
 if 'if (pCommon != NULL)\n        sbUnprepare(pCommon);' not in support:
     failures.append('supportbase.cpp: sbCheatsMissingContinue must accept NULL from the lean Neutrino legs')
 lean = function(support, 'int sbNeutrinoLoadCheats(')
-if not (lean.find('InitCheatsConfig(configSet);') < lean.find('sbLoadCheats(prefix, startup, configSet)') <
+if not (lean.find('InitCheatsConfig(configSet);') < lean.find('sbLoadCheats(prefix, startup, gameName, configSet)') <
         lean.find('sbCheatsMissingContinue(NULL, result)') < lean.find('return sbNeutrinoHandCheats(startup, neutrinoPath, extraArgs);')):
     failures.append('supportbase.cpp: sbNeutrinoLoadCheats must read the settings, load, ask, then hand over')
 # An APA disk without its OPL partition has no data home: gHDDPrefix is NULL and there is no CHT/ to read.
 # The helper must not format a NULL prefix; it launches without cheats and clears the last hand-over.
 if not (0 <= lean.find('if (prefix == NULL)\n        return sbNeutrinoHandCheats(NULL, neutrinoPath, extraArgs);') <
-        lean.find('sbLoadCheats(prefix, startup, configSet)')):
+        lean.find('sbLoadCheats(prefix, startup, gameName, configSet)')):
     failures.append('supportbase.cpp: sbNeutrinoLoadCheats must handle a NULL prefix (no data home) before loading')
 
 if ('gCheats[cheat_index].enabled = (gCheatMode == 0 && !cheatConfigIsOptIn(gCheats[cheat_index].name)) ||\n'

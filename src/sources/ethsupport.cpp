@@ -1454,7 +1454,7 @@ static int ethTryNeutrino(item_list_t *itemList, base_game_info_t *game, config_
     if (compatmask < 0)
         return 1;
     compatmask = sbGetCompatModes(configSet, 1);
-    if ((result = sbLoadCheats(gEthSupport.prefix(), game->startup, configSet)) < 0) {
+    if ((result = sbLoadCheats(gEthSupport.prefix(), game->startup, game->name, configSet)) < 0) {
         if (!sbCheatsMissingContinue((u8 *)(&smb_cdvdman_irx) + index, result))
             return 1;
     }
@@ -1689,7 +1689,7 @@ void EthSource::launch(item_list_t *itemList, int id, config_set_t *configSet)
         sbLoadWatchList(gEthSupport.prefix(), game->startup);
     sbSettleNetPad(configSet, (struct cdvdman_settings_common *)((u8 *)cdvdmanIrx + i), 0);
 #endif
-    if ((result = sbLoadCheats(gEthSupport.prefix(), game->startup, configSet)) < 0) {
+    if ((result = sbLoadCheats(gEthSupport.prefix(), game->startup, game->name, configSet)) < 0) {
         // #265: let the user back out instead of sitting through the whole load. The helper does
         // the sbUnprepare itself -- see include/supportbase.h; skipping it breaks the NEXT launch.
         // `settings` is not assigned until below, so derive the common block from the IRX base.
